@@ -33,7 +33,7 @@ class ModularServiceProvider extends ServiceProvider
         $cacheKey = 'modular.modules.list';
         $ttl = app()->environment('production') ? null : now()->addMinutes(5);
 
-        $modules = Cache::remember($cacheKey, $ttl, function () use ($basePath) {
+        $compute = function () use ($basePath) {
             $dirs = array_filter(scandir($basePath) ?: [], fn ($d) => $d !== '.'
                 && $d !== '..'
                 && is_dir("{$basePath}/{$d}")
@@ -42,7 +42,14 @@ class ModularServiceProvider extends ServiceProvider
                 && ! str_contains($d, 'Test'));
 
             return array_values($dirs);
-        });
+        };
+
+        try {
+            $modules = Cache::remember($cacheKey, $ttl, $compute);
+        } catch (Throwable $e) {
+            // fresh install: the cache table may not exist yet (migrate creates it)
+            $modules = $compute();
+        }
 
         $this->registerFactoriesResolver();
 

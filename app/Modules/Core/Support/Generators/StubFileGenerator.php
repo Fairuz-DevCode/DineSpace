@@ -100,6 +100,16 @@ class StubFileGenerator
         foreach ($fields as $field) {
             $name = $field['name'];
             $type = $field['type'];
+
+            // FK columns must not be filled with random numbers — a random
+            // int points at a nonexistent parent row. Default to null; the
+            // test explicitly sets the relation when it needs one.
+            if ($type === 'foreign' || str_ends_with($name, '_id')) {
+                $lines[] = "            '{$name}' => null,";
+
+                continue;
+            }
+
             $faker = match ($type) {
                 'string', 'char', 'text', 'mediumText', 'longText' => "'{$name}' => \$this->faker->sentence",
                 'float', 'double', 'decimal' => "'{$name}' => \$this->faker->randomFloat(2, 0, 1000)",
