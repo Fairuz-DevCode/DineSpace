@@ -32,11 +32,18 @@ abstract class AbstractUpdateAction
         return $result;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function mapDtoToArray(DtoInterface $dto): array
     {
         return $dto->toArray();
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     protected function beforeUpdate(array $data): array
     {
         return $data;

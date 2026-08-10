@@ -87,7 +87,7 @@ class MakeModuleCommand extends Command
 
         $options = [
             'model' => $this->fieldsToString($modelFields),
-            'relations' => implode(',', $relations),
+            'relations' => $this->fieldsToString($relations),
             'exceptions' => in_array('exceptions', $features, true),
             'observers' => in_array('observers', $features, true),
             'policies' => in_array('policies', $features, true),
@@ -152,6 +152,9 @@ class MakeModuleCommand extends Command
         }
     }
 
+    /**
+     * @return array<int, array{name: string, type: string}>
+     */
     protected function parseTextareaFields(string $input): array
     {
         if ($input === '' || $input === '0') {
@@ -172,11 +175,17 @@ class MakeModuleCommand extends Command
         return $fields;
     }
 
+    /**
+     * @param  array<int, array{name: string, type: string}>  $fields
+     */
     protected function fieldsToString(array $fields): string
     {
         return implode(',', array_map(fn ($field) => "{$field['name']}:{$field['type']}", $fields));
     }
 
+    /**
+     * @return array<int, array{name: string, type: string}>
+     */
     protected function parseFields(string $model): array
     {
         if ($model === '' || $model === '0') {
@@ -223,6 +232,9 @@ class MakeModuleCommand extends Command
         return implode("\n", $imports)."\n\n".implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, string>  $parts
+     */
     protected function buildPolymorphicRelationship(string $relName, string $relType, string $relModel, array $parts): string
     {
         switch ($relType) {

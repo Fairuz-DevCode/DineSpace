@@ -12,6 +12,9 @@ class SetupDTO
         public string $recoveryCodes,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -21,6 +24,9 @@ class SetupDTO
         );
     }
 
+    /**
+     * @return array{secret_key: string, qr_code_url: string, recovery_codes: string}
+     */
     public function toArray(): array
     {
         return [

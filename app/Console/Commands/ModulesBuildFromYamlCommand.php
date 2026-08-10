@@ -11,6 +11,9 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use Throwable;
 
+/**
+ * @phpstan-import-type ModuleDefinition from YamlModuleParser
+ */
 class ModulesBuildFromYamlCommand extends Command
 {
     protected $signature = 'modules:build-from-yaml {file=modules.yaml}';
@@ -128,9 +131,7 @@ class ModulesBuildFromYamlCommand extends Command
     /**
      * Generate pivot migrations for many-to-many relationships
      *
-     * @param  \Illuminate\Support\Collection<string, array<string, mixed>>  $modules
-     *
-     * @phpstan-param \Illuminate\Support\Collection<string, array<string, mixed>> $modules
+     * @param  \Illuminate\Support\Collection<string, ModuleDefinition>  $modules
      */
     protected function generatePivotMigrations(\Illuminate\Support\Collection $modules): void
     {
@@ -190,6 +191,9 @@ class ModulesBuildFromYamlCommand extends Command
         $this->info("📦 Pivot migration created: {$fileName}");
     }
 
+    /**
+     * @param  string|array<int, string>  $relations
+     */
     protected function buildRelationships(string|array $relations): string
     {
         if (empty($relations)) {
@@ -226,6 +230,9 @@ class ModulesBuildFromYamlCommand extends Command
         return implode("\n", $imports)."\n\n".implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, string>  $parts
+     */
     protected function buildPolymorphicRelationship(string $relName, string $relType, string $relModel, array $parts): string
     {
         switch ($relType) {

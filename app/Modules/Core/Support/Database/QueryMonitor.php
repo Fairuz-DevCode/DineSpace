@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 class QueryMonitor
 {
+    /** @var array<int, array{sql: string, bindings: array<int, mixed>, time: float|null, connection: string}> */
     protected array $queries = [];
 
     protected float $totalTime = 0;
@@ -56,6 +57,9 @@ class QueryMonitor
 
     public function stopMonitoring(): void {}
 
+    /**
+     * @return array<int, array{sql: string, bindings: array<int, mixed>, time: float|null, connection: string}>
+     */
     public function getQueries(): array
     {
         return $this->queries;
@@ -76,6 +80,9 @@ class QueryMonitor
         return $this->queryCount > 0 ? $this->totalTime / $this->queryCount : 0;
     }
 
+    /**
+     * @return array<int, array{sql: string, bindings: array<int, mixed>, time: float|null, connection: string}>
+     */
     public function getSlowQueries(float $threshold = 100): array
     {
         return array_filter($this->queries, fn ($query) => $query['time'] > $threshold);
@@ -101,6 +108,9 @@ class QueryMonitor
         $this->queryCount = 0;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getReport(): array
     {
         return [

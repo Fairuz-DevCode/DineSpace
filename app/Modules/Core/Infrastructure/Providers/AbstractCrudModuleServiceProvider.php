@@ -9,6 +9,9 @@ use Illuminate\Support\ServiceProvider;
 
 abstract class AbstractCrudModuleServiceProvider extends ServiceProvider
 {
+    /**
+     * @return array{moduleName: string, model: class-string, policy: class-string, repository: class-string, interface: class-string, routeFile?: string}
+     */
     abstract protected function getModuleConfig(): array;
 
     final public function register(): void

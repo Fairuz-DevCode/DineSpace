@@ -8,8 +8,10 @@ use Illuminate\Filesystem\Filesystem;
 
 class ModuleGenerationTracker
 {
+    /** @var array<string, array<int, string>> */
     protected array $generatedFiles = [];
 
+    /** @var array<string, string> */
     protected array $modifiedFiles = [];
 
     public function __construct(
@@ -33,16 +35,25 @@ class ModuleGenerationTracker
         }
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getGeneratedFiles(string $moduleName): array
     {
         return $this->generatedFiles[$moduleName] ?? [];
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getTrackedModules(): array
     {
         return array_keys($this->generatedFiles);
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getModifiedFiles(): array
     {
         return $this->modifiedFiles;
@@ -95,6 +106,9 @@ class ModuleGenerationTracker
         $this->modifiedFiles = [];
     }
 
+    /**
+     * @return array{modules: int, files: int, files_by_module: array<string, int>}
+     */
     public function getStatistics(): array
     {
         $totalFiles = 0;

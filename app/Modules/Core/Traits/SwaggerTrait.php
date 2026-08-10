@@ -6,6 +6,9 @@ namespace App\Modules\Core\Traits;
 
 trait SwaggerTrait
 {
+    /**
+     * @return array<string, mixed>
+     */
     protected function getSuccessResponseStructure(): array
     {
         return [
@@ -15,6 +18,9 @@ trait SwaggerTrait
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getErrorResponseStructure(): array
     {
         return [
@@ -24,6 +30,9 @@ trait SwaggerTrait
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getValidationErrorResponseStructure(): array
     {
         return [
@@ -33,6 +42,9 @@ trait SwaggerTrait
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getPaginationResponseStructure(): array
     {
         return [

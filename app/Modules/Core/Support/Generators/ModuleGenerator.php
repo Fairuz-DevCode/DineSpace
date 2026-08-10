@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Core\Support\Generators;
 
+/**
+ * @phpstan-import-type Field from FieldParser
+ */
 class ModuleGenerator
 {
     public function __construct(
@@ -25,6 +28,10 @@ class ModuleGenerator
         protected ModuleConfigUpdater $configUpdater,
     ) {}
 
+    /**
+     * @param  array<int, Field>  $fields
+     * @param  array<string, mixed>  $options
+     */
     public function generate(string $moduleName, array $fields, array $options): void
     {
         $tracker = $options['tracker'] ?? null;

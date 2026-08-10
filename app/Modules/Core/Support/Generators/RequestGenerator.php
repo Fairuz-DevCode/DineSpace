@@ -6,10 +6,16 @@ namespace App\Modules\Core\Support\Generators;
 
 use Illuminate\Filesystem\Filesystem;
 
+/**
+ * @phpstan-import-type Field from FieldParser
+ */
 class RequestGenerator
 {
     public function __construct(protected Filesystem $files) {}
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     public function generate(string $moduleName, array $fields): void
     {
         foreach (['Create', 'Update'] as $type) {

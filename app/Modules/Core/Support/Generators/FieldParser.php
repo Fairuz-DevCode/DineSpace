@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Core\Support\Generators;
 
+/**
+ * @phpstan-type Field array{name: string, type: string, references?: string, on?: string, morphable_name?: string}
+ */
 class FieldParser
 {
+    /**
+     * @return array<int, Field>
+     */
     public function parse(string $fieldsOption): array
     {
         $fields = [];

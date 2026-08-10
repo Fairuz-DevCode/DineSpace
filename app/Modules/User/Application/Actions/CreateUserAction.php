@@ -17,6 +17,9 @@ class CreateUserAction extends AbstractCreateAction
         parent::__construct($repository);
     }
 
+    /**
+     * @return array{name: string, email: string, password: string, email_verified_at: string|null}
+     */
     protected function mapDtoToArray(object $dto): array
     {
         if (! $dto instanceof CreateUserDTO) {

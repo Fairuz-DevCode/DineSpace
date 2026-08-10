@@ -15,6 +15,10 @@ abstract class EloquentRepository
         protected Model $model
     ) {}
 
+    /**
+     * @param  array<int, string>  $with
+     * @return Collection<int, Model>
+     */
     final public function all(array $with = []): Collection
     {
         $query = $this->query();
@@ -25,6 +29,9 @@ abstract class EloquentRepository
         return $query->get();
     }
 
+    /**
+     * @param  array<int, string>  $with
+     */
     final public function find(int|string $id, array $with = []): ?Model
     {
         $query = $this->query();
@@ -35,6 +42,9 @@ abstract class EloquentRepository
         return $query->find($id);
     }
 
+    /**
+     * @param  array<int, string>  $with
+     */
     final public function findOrFail(int|string $id, array $with = []): Model
     {
         $query = $this->query();
@@ -45,6 +55,9 @@ abstract class EloquentRepository
         return $query->findOrFail($id);
     }
 
+    /**
+     * @param  array<int, string>  $with
+     */
     final public function findBy(string $column, mixed $value, array $with = []): ?Model
     {
         $query = $this->query()->where($column, $value);
@@ -55,6 +68,9 @@ abstract class EloquentRepository
         return $query->first();
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     final public function create(array $data): ?Model
     {
         $created = $this->model->newInstance()->create($data);
@@ -63,6 +79,9 @@ abstract class EloquentRepository
         return $created ? $created->fresh() : null;
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $data
+     */
     final public function insert(array $data): bool
     {
         $result = $this->model->newInstance()->insert($data);
@@ -71,6 +90,9 @@ abstract class EloquentRepository
         return $result;
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     final public function update(int|string $id, array $data): ?Model
     {
         $model = $this->findOrFail($id);
@@ -112,6 +134,10 @@ abstract class EloquentRepository
         return method_exists($query, 'withTrashed') ? $query->withTrashed()->find($id) : $query->find($id);
     }
 
+    /**
+     * @param  array<int, string>  $with
+     * @return \Illuminate\Pagination\LengthAwarePaginator<int, Model>
+     */
     final public function paginate(int $perPage = 15, array $with = []): \Illuminate\Pagination\LengthAwarePaginator
     {
         $query = $this->query();
@@ -122,6 +148,10 @@ abstract class EloquentRepository
         return $query->paginate($perPage);
     }
 
+    /**
+     * @param  array<int, string>  $with
+     * @return Collection<int, Model>
+     */
     final public function allCached(array $with = [], int $ttl = 3600): Collection
     {
         $cacheKey = $this->getCacheKey('all', $with);
@@ -130,6 +160,9 @@ abstract class EloquentRepository
         return \Illuminate\Support\Facades\Cache::remember($cacheKey, $ttl, fn () => $this->all($with));
     }
 
+    /**
+     * @param  array<int, string>  $with
+     */
     final public function findCached(int|string $id, array $with = [], int $ttl = 3600): ?Model
     {
         $cacheKey = $this->getCacheKey('find', $with, $id);
@@ -150,11 +183,17 @@ abstract class EloquentRepository
         \Illuminate\Support\Facades\Cache::forever($registryKey, []);
     }
 
+    /**
+     * @return Builder<Model>
+     */
     protected function query(): Builder
     {
         return $this->model->newQuery();
     }
 
+    /**
+     * @param  array<int, string>  $with
+     */
     protected function getCacheKey(string $method, array $with = [], int|string|null $id = null): string
     {
         $modelName = class_basename($this->model);

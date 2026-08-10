@@ -15,6 +15,10 @@ class UpdateUserAction extends AbstractUpdateAction
         parent::__construct($repository);
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     protected function beforeUpdate(array $data): array
     {
         if (isset($data['password'])) {

@@ -11,6 +11,9 @@ abstract class AbstractGetByIdAction
 {
     public function __construct(protected RepositoryInterface $repository) {}
 
+    /**
+     * @param  array<int, string>  $with
+     */
     final public function execute(int|string $id, array $with = []): Model
     {
         return $with !== []

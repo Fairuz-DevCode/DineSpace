@@ -14,7 +14,13 @@ interface UserRepositoryInterface extends RepositoryInterface
 
     public function findByEmailWithRoles(string $email): ?User;
 
+    /**
+     * @return LengthAwarePaginator<int, User>
+     */
     public function paginateWithRoles(int $perPage = 15): LengthAwarePaginator;
 
+    /**
+     * @return LengthAwarePaginator<int, User>
+     */
     public function paginateCached(int $perPage = 15, int $ttl = 1800): LengthAwarePaginator;
 }

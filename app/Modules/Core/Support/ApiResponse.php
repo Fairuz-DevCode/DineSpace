@@ -11,6 +11,9 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ApiResponse
 {
+    /**
+     * @param  array<string, mixed>|object|null  $data
+     */
     public static function success(
         array|object|null $data = null,
         string $message = 'Success',
@@ -23,6 +26,9 @@ class ApiResponse
         ], $statusCode);
     }
 
+    /**
+     * @param  array<string, mixed>  $errors
+     */
     public static function error(
         string $message,
         ErrorCode|string $errorCode = ErrorCode::ERROR,
@@ -39,6 +45,9 @@ class ApiResponse
         ], $statusCode);
     }
 
+    /**
+     * @param  LengthAwarePaginator<int, mixed>  $paginator
+     */
     public static function paginated(
         LengthAwarePaginator $paginator,
         string $message = 'Data retrieved successfully',
@@ -67,6 +76,9 @@ class ApiResponse
         ]);
     }
 
+    /**
+     * @param  array<string, mixed>|object|null  $data
+     */
     public static function created(array|object|null $data = null, string $message = 'Resource created successfully'): JsonResponse
     {
         return self::success($data, $message, 201);

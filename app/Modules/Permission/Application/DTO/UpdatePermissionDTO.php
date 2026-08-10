@@ -13,6 +13,9 @@ readonly class UpdatePermissionDTO implements DtoInterface
         public ?string $guardName = null,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -21,6 +24,9 @@ readonly class UpdatePermissionDTO implements DtoInterface
         );
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function toArray(): array
     {
         return array_filter([

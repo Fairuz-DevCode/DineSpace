@@ -14,6 +14,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, Notifiable;
 
     public string $guard_name = 'api';
@@ -43,6 +44,9 @@ class User extends Authenticatable
         return 'id';
     }
 
+    /**
+     * @return UserFactory
+     */
     protected static function newFactory(): Factory|UserFactory
     {
         return UserFactory::new();

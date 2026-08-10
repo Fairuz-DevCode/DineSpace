@@ -12,6 +12,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class SyncRelations
 {
+    /**
+     * @param  array<string, mixed>  $relations
+     */
     public static function execute(Model $model, array $relations): void
     {
         $hasChanges = false;

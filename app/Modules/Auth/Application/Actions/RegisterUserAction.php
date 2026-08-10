@@ -19,6 +19,9 @@ class RegisterUserAction
         protected IssueTokenServiceInterface $tokenService,
     ) {}
 
+    /**
+     * @return array{user: UserResponseDTO, token: string}
+     */
     public function execute(RegisterUserDTO $dto): array
     {
         $userData = [

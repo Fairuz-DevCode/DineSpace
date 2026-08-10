@@ -12,6 +12,9 @@ readonly class SessionTokenDTO
         public ?int $expiresIn = null,
     ) {}
 
+    /**
+     * @return array{token: string, type: string, expires_in: int|null}
+     */
     public function toArray(): array
     {
         return [

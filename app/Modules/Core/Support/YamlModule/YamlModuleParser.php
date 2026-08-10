@@ -7,10 +7,16 @@ namespace App\Modules\Core\Support\YamlModule;
 use InvalidArgumentException;
 use Symfony\Component\Yaml\Yaml;
 
+/**
+ * @phpstan-type ModuleDefinition array{fields: array<int, string>, relations: array<int, string>, raw_relations: mixed, exceptions: mixed, observers: mixed, policies: mixed, events: mixed, enum: mixed, notifications: mixed}
+ */
 class YamlModuleParser
 {
     public function __construct(protected string $file) {}
 
+    /**
+     * @return array<string, ModuleDefinition>
+     */
     public function parse(): array
     {
         $data = Yaml::parseFile($this->file);

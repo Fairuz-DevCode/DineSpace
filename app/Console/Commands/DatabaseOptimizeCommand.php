@@ -102,11 +102,12 @@ class DatabaseOptimizeCommand extends Command
             $rows = [];
 
             foreach ($slowQueries as $query) {
+                $query = (array) $query;
                 $rows[] = [
-                    mb_substr($query->sql_text, 0, 100).'...',
-                    $query->exec_count,
-                    round($query->avg_time_seconds, 4),
-                    round($query->max_time_seconds, 4),
+                    mb_substr($query['sql_text'], 0, 100).'...',
+                    $query['exec_count'],
+                    round($query['avg_time_seconds'], 4),
+                    round($query['max_time_seconds'], 4),
                 ];
             }
 

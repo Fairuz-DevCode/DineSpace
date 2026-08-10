@@ -6,10 +6,16 @@ namespace App\Modules\Core\Support\Generators;
 
 use Illuminate\Filesystem\Filesystem;
 
+/**
+ * @phpstan-import-type Field from FieldParser
+ */
 class DTOGenerator
 {
     public function __construct(protected Filesystem $files) {}
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     public function generate(string $moduleName, array $fields): void
     {
         $path = app_path("Modules/{$moduleName}/Application/DTO/{$moduleName}DTO.php");
@@ -42,6 +48,10 @@ class DTOGenerator
         $this->files->put($path, $content);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     * @param  array<string, mixed>  $options
+     */
     public function generateWithTracking(string $moduleName, array $fields, array $options): void
     {
         $this->generate($moduleName, $fields);

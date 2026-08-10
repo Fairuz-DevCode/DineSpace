@@ -48,6 +48,9 @@ class ActionGenerator
         }
     }
 
+    /**
+     * @return array<string, string>
+     */
     protected function buildEventReplacements(string $moduleName, string $type): array
     {
         $baseImport = "use App\\Modules\\{$moduleName}\\Application\\Events\\";

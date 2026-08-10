@@ -15,6 +15,9 @@ readonly class CreateUserDTO implements DtoInterface
         public ?string $emailVerifiedAt = null,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -25,6 +28,9 @@ readonly class CreateUserDTO implements DtoInterface
         );
     }
 
+    /**
+     * @return array{name: string, email: string, password: string, email_verified_at: string|null}
+     */
     public function toArray(): array
     {
         return [

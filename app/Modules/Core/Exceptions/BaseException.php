@@ -33,6 +33,9 @@ abstract class BaseException extends Exception
         return $this->errorCode;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getErrors(): array
     {
         return [];

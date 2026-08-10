@@ -30,19 +30,25 @@ class UserRepository extends EloquentRepository implements UserRepositoryInterfa
         return $result instanceof User ? $result : null;
     }
 
+    /**
+     * @return LengthAwarePaginator<int, User>
+     */
     public function paginateWithRoles(int $perPage = 15): LengthAwarePaginator
     {
-        $result = $this->query()
+        /** @var LengthAwarePaginator<int, User> */
+        return $this->query()
             ->with(['roles', 'permissions'])
             ->paginate($perPage);
-
-        return $result;
     }
 
+    /**
+     * @return LengthAwarePaginator<int, User>
+     */
     public function paginateCached(int $perPage = 15, int $ttl = 1800): LengthAwarePaginator
     {
         $cacheKey = "users_paginated_{$perPage}";
 
+        /** @var LengthAwarePaginator<int, User> */
         return Cache::remember($cacheKey, $ttl, function () use ($perPage): LengthAwarePaginator {
             return $this->paginate($perPage);
         });

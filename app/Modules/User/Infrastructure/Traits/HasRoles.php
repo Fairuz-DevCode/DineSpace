@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasRoles
 {
+    /**
+     * @return MorphToMany<Role, $this>
+     */
     public function roles(): MorphToMany
     {
         return $this->morphToMany(
@@ -21,6 +24,9 @@ trait HasRoles
         )->wherePivot('model_type', static::class);
     }
 
+    /**
+     * @return MorphToMany<Permission, $this>
+     */
     public function permissions(): MorphToMany
     {
         return $this->morphToMany(
@@ -60,6 +66,9 @@ trait HasRoles
         $this->roles()->detach($role->id);
     }
 
+    /**
+     * @param  Permission|string|array<int, Permission|string>  $permission
+     */
     public function givePermissionTo(Permission|string|array $permission): void
     {
         $permissions = is_array($permission) ? $permission : [$permission];
@@ -75,6 +84,9 @@ trait HasRoles
         $this->permissions()->syncWithoutDetaching($ids);
     }
 
+    /**
+     * @param  Permission|string|array<int, Permission|string>  $permission
+     */
     public function revokePermissionTo(Permission|string|array $permission): void
     {
         $permissions = is_array($permission) ? $permission : [$permission];
@@ -120,6 +132,9 @@ trait HasRoles
         })->exists();
     }
 
+    /**
+     * @param  array<int, Role|string>|string  $roles
+     */
     public function hasAnyRole(array|string $roles): bool
     {
         if (is_string($roles)) {
@@ -135,6 +150,9 @@ trait HasRoles
         return false;
     }
 
+    /**
+     * @param  array<int, Role|string>  $roles
+     */
     public function hasAllRoles(array $roles): bool
     {
         foreach ($roles as $role) {
@@ -146,6 +164,9 @@ trait HasRoles
         return true;
     }
 
+    /**
+     * @param  array<int, Role|string>  $roles
+     */
     public function syncRoles(array $roles): void
     {
         $ids = collect($roles)->map(function (Role|string $role) {
@@ -159,6 +180,9 @@ trait HasRoles
         $this->roles()->sync($ids);
     }
 
+    /**
+     * @param  array<int, Permission|string>  $permissions
+     */
     public function syncPermissions(array $permissions): void
     {
         $ids = collect($permissions)->map(function (Permission|string $permission) {
@@ -172,11 +196,17 @@ trait HasRoles
         $this->permissions()->sync($ids);
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getRoleNames(): array
     {
         return $this->roles()->pluck('name')->toArray();
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function getPermissionNames(): array
     {
         return $this->permissions()->pluck('name')->toArray();

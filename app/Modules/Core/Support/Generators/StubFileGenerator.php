@@ -7,10 +7,17 @@ namespace App\Modules\Core\Support\Generators;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 
+/**
+ * @phpstan-import-type Field from FieldParser
+ */
 class StubFileGenerator
 {
     public function __construct(protected Filesystem $files) {}
 
+    /**
+     * @param  array<int, Field>  $fields
+     * @param  array<string, mixed>  $options
+     */
     public function generate(string $moduleName, array $fields, array $options): void
     {
         $basePath = app_path("Modules/{$moduleName}");
@@ -93,6 +100,9 @@ class StubFileGenerator
         }
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildFactoryFields(array $fields): string
     {
         $lines = [];
@@ -130,6 +140,9 @@ class StubFileGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildMigrationFields(array $fields): string
     {
         $lines = [];
@@ -184,6 +197,9 @@ class StubFileGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildMigrationIndexes(array $fields): string
     {
         $indexes = [];
@@ -235,6 +251,9 @@ class StubFileGenerator
         return implode("\n", $indexes);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildResourceFields(array $fields): string
     {
         $lines = [];
@@ -247,6 +266,9 @@ class StubFileGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildCasts(array $fields): string
     {
         $lines = [];
@@ -268,12 +290,18 @@ class StubFileGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildFillableFields(array $fields): string
     {
 
         return implode(', ', array_map(fn ($f) => "'{$f['name']}'", $fields));
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildPhpDoc(array $fields): string
     {
         $lines = ['/**', ' * @property int $id'];
@@ -299,6 +327,9 @@ class StubFileGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildPhpDocProperties(array $fields): string
     {
         $lines = [];

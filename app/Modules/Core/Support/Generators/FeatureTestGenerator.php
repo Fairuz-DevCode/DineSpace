@@ -7,10 +7,17 @@ namespace App\Modules\Core\Support\Generators;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
 
+/**
+ * @phpstan-import-type Field from FieldParser
+ */
 class FeatureTestGenerator
 {
     public function __construct(protected Filesystem $files) {}
 
+    /**
+     * @param  array<int, Field>  $fields
+     * @param  array<string, mixed>  $options
+     */
     public function generate(string $moduleName, array $fields, array $options = []): void
     {
         $path = base_path("tests/Feature/Modules/{$moduleName}/{$moduleName}CrudTest.php");
@@ -42,6 +49,9 @@ class FeatureTestGenerator
         $this->files->put($path, $content);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildTestData(array $fields, bool $forUpdate = false): string
     {
         $lines = [];
@@ -83,6 +93,9 @@ class FeatureTestGenerator
         return implode("\n", $lines);
     }
 
+    /**
+     * @param  array<int, Field>  $fields
+     */
     protected function buildRelatedFactories(array $fields): string
     {
         $lines = [];
@@ -102,6 +115,9 @@ class FeatureTestGenerator
         return "[\n".implode("\n", $lines)."\n        ]";
     }
 
+    /**
+     * @param  Field  $field
+     */
     protected function getModelNameFromForeign(array $field): string
     {
         if (isset($field['on'])) {

@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Role extends Model
 {
+    /** @use HasFactory<RoleFactory> */
     use HasFactory;
 
     protected $attributes = [
@@ -43,11 +44,17 @@ class Role extends Model
         return 'id';
     }
 
+    /**
+     * @return BelongsToMany<Permission, $this>
+     */
     public function permissions(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class, 'role_has_permissions', 'role_id', 'permission_id');
     }
 
+    /**
+     * @return BelongsToMany<User, $this>
+     */
     public function users(): BelongsToMany
     {
         return $this->morphedByMany(User::class, 'model', 'model_has_roles', 'role_id', 'model_id');
@@ -71,6 +78,9 @@ class Role extends Model
         $this->permissions()->detach($permission->id);
     }
 
+    /**
+     * @param  array<int, Permission|string>  $permissions
+     */
     public function syncPermissions(array $permissions): void
     {
         $ids = collect($permissions)->map(function (Permission|string $permission) {

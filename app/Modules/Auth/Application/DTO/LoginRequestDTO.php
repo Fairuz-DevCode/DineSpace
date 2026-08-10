@@ -11,6 +11,9 @@ readonly class LoginRequestDTO
         public string $password,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -19,6 +22,9 @@ readonly class LoginRequestDTO
         );
     }
 
+    /**
+     * @return array{email: string, password: string}
+     */
     public function toArray(): array
     {
         return [

@@ -12,6 +12,9 @@ use App\Modules\Permission\Infrastructure\Repositories\PermissionRepositoryInter
 
 class PermissionModuleServiceProvider extends AbstractCrudModuleServiceProvider
 {
+    /**
+     * @return array{moduleName: string, model: class-string, policy: class-string, repository: class-string, interface: class-string, routeFile?: string}
+     */
     protected function getModuleConfig(): array
     {
         return [

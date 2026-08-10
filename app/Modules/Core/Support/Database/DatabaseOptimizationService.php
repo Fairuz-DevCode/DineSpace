@@ -16,6 +16,11 @@ class DatabaseOptimizationService
 {
     public function __construct(protected QueryMonitor $queryMonitor) {}
 
+    /**
+     * @param  Builder<Model>  $query
+     * @param  array<int, string>  $indexes
+     * @return Builder<Model>
+     */
     public function optimizeQuery(Builder $query, array $indexes = []): Builder
     {
         if ($indexes !== []) {
@@ -52,6 +57,10 @@ class DatabaseOptimizationService
         }
     }
 
+    /**
+     * @param  Builder<Model>  $query
+     * @return array{data: \Illuminate\Support\Collection<int, Model>, next_cursor: int|null, has_more: bool}
+     */
     public function optimizePagination(Builder $query, int $perPage = 15, ?string $cursor = null): array
     {
         if ($cursor) {
@@ -75,6 +84,9 @@ class DatabaseOptimizationService
         ];
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $data
+     */
     public function batchInsert(Model $model, array $data, int $chunkSize = 1000): bool
     {
         $validChunkSize = max(1, $chunkSize);
@@ -87,6 +99,9 @@ class DatabaseOptimizationService
         return true;
     }
 
+    /**
+     * @param  array<int, array<string, mixed>>  $updates
+     */
     public function batchUpdate(Model $model, array $updates, string $key = 'id'): bool
     {
         $cases = [];
@@ -119,6 +134,9 @@ class DatabaseOptimizationService
         return DB::update($sql, $bindings) > 0;
     }
 
+    /**
+     * @return array{table: string, status: string, rows: int, size: array<string, float|int>}
+     */
     public function analyzeTable(string $table): array
     {
         if (! preg_match('/^[a-zA-Z0-9_]+$/', $table)) {
@@ -157,6 +175,9 @@ class DatabaseOptimizationService
         }
     }
 
+    /**
+     * @return array{Size_MB: float|int, Data_MB: float|int, Index_MB: float|int}
+     */
     public function getTableSize(string $table): array
     {
         try {
@@ -186,6 +207,9 @@ class DatabaseOptimizationService
         return ['Size_MB' => 0, 'Data_MB' => 0, 'Index_MB' => 0];
     }
 
+    /**
+     * @return array<int, object>
+     */
     public function getSlowQueries(int $limit = 10): array
     {
         return DB::select('
@@ -205,6 +229,9 @@ class DatabaseOptimizationService
         $this->queryMonitor->enable();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function stopMonitoring(): array
     {
         $this->queryMonitor->disable();
@@ -212,6 +239,9 @@ class DatabaseOptimizationService
         return $this->queryMonitor->getReport();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getConnectionInfo(): array
     {
         $connection = DB::connection();

@@ -11,11 +11,17 @@ enum UserStatus: string
     case SUSPENDED = 'suspended';
     case PENDING = 'pending';
 
+    /**
+     * @return array<int, string>
+     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');
     }
 
+    /**
+     * @return array<int, string>
+     */
     public static function names(): array
     {
         return array_column(self::cases(), 'name');

@@ -13,6 +13,9 @@ readonly class CreateRoleDTO implements DtoInterface
         public string $guardName = 'api',
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -21,6 +24,9 @@ readonly class CreateRoleDTO implements DtoInterface
         );
     }
 
+    /**
+     * @return array{name: string, guard_name: string}
+     */
     public function toArray(): array
     {
         return [

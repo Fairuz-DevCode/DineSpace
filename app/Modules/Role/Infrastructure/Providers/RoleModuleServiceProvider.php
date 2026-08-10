@@ -12,6 +12,9 @@ use App\Modules\Role\Infrastructure\Repositories\RoleRepositoryInterface;
 
 class RoleModuleServiceProvider extends AbstractCrudModuleServiceProvider
 {
+    /**
+     * @return array{moduleName: string, model: class-string, policy: class-string, repository: class-string, interface: class-string, routeFile?: string}
+     */
     protected function getModuleConfig(): array
     {
         return [

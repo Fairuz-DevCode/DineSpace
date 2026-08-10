@@ -15,6 +15,9 @@ readonly class UpdateUserDTO implements DtoInterface
         public ?string $emailVerifiedAt = null,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(
@@ -25,6 +28,9 @@ readonly class UpdateUserDTO implements DtoInterface
         );
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function toArray(): array
     {
         return array_filter([

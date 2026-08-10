@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Permission extends Model
 {
+    /** @use HasFactory<PermissionFactory> */
     use HasFactory;
 
     protected $table = 'permissions';
@@ -43,11 +44,17 @@ class Permission extends Model
         return 'id';
     }
 
+    /**
+     * @return BelongsToMany<Role, $this>
+     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_has_permissions', 'permission_id', 'role_id');
     }
 
+    /**
+     * @return BelongsToMany<User, $this>
+     */
     public function users(): BelongsToMany
     {
         return $this->morphedByMany(User::class, 'model', 'model_has_permissions', 'permission_id', 'model_id');
