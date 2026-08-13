@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Modules\{{module}};
 
 use App\Modules\{{module}}\Infrastructure\Models\{{module}};
-use App\Modules\User\Infrastructure\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Sanctum\Sanctum;
 use Override;
 use Tests\TestCase;
 
@@ -19,8 +17,12 @@ class {{module}}CrudTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $user = User::factory()->create();
-        Sanctum::actingAs($user);
+
+        // {{module}}Policy gates every action on `{{table}}.<action>`.
+        // crudPermissions() creates them on the api guard and grants them;
+        // without them AbstractCrudController answers 403 before the
+        // controller body runs.
+        $this->actingAsUserWith($this->crudPermissions('{{table}}'));
     }
 
     public function test_can_create_{{module_lower}}(): void
@@ -28,7 +30,7 @@ class {{module}}CrudTest extends TestCase
         $payload = [
 {{store_data}}
         ];
-        $response = $this->postJson('/api/v1/{{module_lower}}s', $payload);
+        $response = $this->postJson('/api/v1/{{table}}', $payload);
         $response->assertStatus(201)
             ->assertJsonStructure([
                 'status',
@@ -45,7 +47,7 @@ class {{module}}CrudTest extends TestCase
     public function test_can_list_{{module_lower}}s(): void
     {
         {{module}}::factory()->count(2)->create();
-        $response = $this->getJson('/api/v1/{{module_lower}}s');
+        $response = $this->getJson('/api/v1/{{table}}');
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'status',
@@ -63,7 +65,7 @@ class {{module}}CrudTest extends TestCase
     public function test_can_show_{{module_lower}}(): void
     {
         ${{module_lower}} = {{module}}::factory()->create();
-        $response = $this->getJson("/api/v1/{{module_lower}}s/{${{module_lower}}->id}");
+        $response = $this->getJson("/api/v1/{{table}}/{${{module_lower}}->id}");
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'status',
@@ -82,7 +84,7 @@ class {{module}}CrudTest extends TestCase
         $payload = [
 {{update_data}}
         ];
-        $response = $this->putJson("/api/v1/{{module_lower}}s/{${{module_lower}}->id}", $payload);
+        $response = $this->putJson("/api/v1/{{table}}/{${{module_lower}}->id}", $payload);
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'status',
@@ -99,7 +101,7 @@ class {{module}}CrudTest extends TestCase
     public function test_can_delete_{{module_lower}}(): void
     {
         ${{module_lower}} = {{module}}::factory()->create();
-        $response = $this->deleteJson("/api/v1/{{module_lower}}s/{${{module_lower}}->id}");
+        $response = $this->deleteJson("/api/v1/{{table}}/{${{module_lower}}->id}");
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'status',
@@ -111,5 +113,33 @@ class {{module}}CrudTest extends TestCase
                 'message' => '{{module}} deleted successfully',
             ]);
         $this->assertDatabaseMissing('{{table}}', ['id' => ${{module_lower}}->id]);
+    }
+
+    public function test_guest_cannot_access_{{module_lower}}s(): void
+    {
+        // setUp() authenticated a user; drop it to exercise the auth:sanctum
+        // middleware the Route::crud macro applies.
+        $this->app['auth']->forgetGuards();
+
+        $this->getJson('/api/v1/{{table}}')->assertStatus(401);
+    }
+
+    public function test_{{module_lower}}_endpoints_are_denied_without_permission(): void
+    {
+        ${{module_lower}} = {{module}}::factory()->create();
+        $this->actingAsUserWith([]);
+
+        // Payloads must be valid: FormRequest validation runs before the
+        // controller authorizes, so an empty body would surface as 422 and
+        // hide whether the policy actually rejected the request.
+        $payload = [
+{{store_data}}
+        ];
+
+        $this->getJson('/api/v1/{{table}}')->assertStatus(403);
+        $this->getJson("/api/v1/{{table}}/{${{module_lower}}->id}")->assertStatus(403);
+        $this->postJson('/api/v1/{{table}}', $payload)->assertStatus(403);
+        $this->putJson("/api/v1/{{table}}/{${{module_lower}}->id}", $payload)->assertStatus(403);
+        $this->deleteJson("/api/v1/{{table}}/{${{module_lower}}->id}")->assertStatus(403);
     }
 }

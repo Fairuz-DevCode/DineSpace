@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace App\Modules\Core\Support\Generators;
 
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Str;
 
 class PolicyGenerator
 {
     public function __construct(protected Filesystem $files) {}
 
-    public function generate(string $moduleName): void
+    /**
+     * @param  string|null  $table  Table name used to build the `<table>.<action>`
+     *                              permission strings. Defaults to the plural
+     *                              snake_case form of the module name.
+     */
+    public function generate(string $moduleName, ?string $table = null): void
     {
         $className = $moduleName.'Policy';
         $path = app_path("Modules/{$moduleName}/Infrastructure/Policies/{$className}.php");
@@ -23,6 +29,7 @@ class PolicyGenerator
         $replacements = [
             '{{module}}' => $moduleName,
             '{{policy}}' => $className,
+            '{{table}}' => $table ?? Str::plural(Str::snake($moduleName)),
         ];
 
         $content = $this->files->get($stubPath);

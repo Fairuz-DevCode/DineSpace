@@ -14,8 +14,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Kit-wide convention: `<table>.<action>`, matching the policy method
+        // names AbstractCrudController authorizes against. Keep the action list
+        // in step with stubs/module/Policies/ModelPolicy.stub.
         $modules = ['users', 'roles', 'permissions'];
-        $actions = ['view', 'create', 'edit', 'delete'];
+        $actions = ['view', 'create', 'update', 'delete'];
 
         foreach ($modules as $module) {
             foreach ($actions as $action) {
@@ -32,9 +35,9 @@ class DatabaseSeeder extends Seeder
         $superAdmin->syncPermissions(Permission::all()->all());
 
         $editor->syncPermissions([
-            'users.view', 'users.create', 'users.edit',
-            'roles.view', 'roles.create', 'roles.edit',
-            'permissions.view', 'permissions.create', 'permissions.edit',
+            'users.view', 'users.create', 'users.update',
+            'roles.view', 'roles.create', 'roles.update',
+            'permissions.view', 'permissions.create', 'permissions.update',
         ]);
 
         $viewer->syncPermissions([

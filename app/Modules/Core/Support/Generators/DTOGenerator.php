@@ -36,6 +36,7 @@ class DTOGenerator
 
         $replacements = [
             '{{module}}' => $moduleName,
+            '{{moduleVar}}' => mb_strtolower($moduleName),
             '{{constructor_args}}' => $constructorArgs,
             '{{from_array_args}}' => $fromArrayArgs,
             '{{to_array_body}}' => $toArrayBody,

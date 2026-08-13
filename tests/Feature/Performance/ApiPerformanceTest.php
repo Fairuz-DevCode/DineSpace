@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Performance;
 
-use App\Modules\Permission\Infrastructure\Models\Permission;
 use App\Modules\User\Infrastructure\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -44,9 +43,7 @@ class ApiPerformanceTest extends TestCase
 
     public function test_user_endpoints_performance(): void
     {
-
-        $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        $this->actingAsUserWith($this->crudPermissions('users'));
 
         $startTime = microtime(true);
 
@@ -73,11 +70,10 @@ class ApiPerformanceTest extends TestCase
     public function test_role_permission_endpoints_performance(): void
     {
 
-        $user = User::factory()->create();
-        Permission::factory()->create(['name' => 'manage-roles', 'guard_name' => 'api']);
-        Permission::factory()->create(['name' => 'manage-permissions', 'guard_name' => 'api']);
-        $user->givePermissionTo(['manage-roles', 'manage-permissions']);
-        Sanctum::actingAs($user);
+        $this->actingAsUserWith([
+            ...$this->crudPermissions('roles'),
+            ...$this->crudPermissions('permissions'),
+        ]);
 
         $startTime = microtime(true);
 
@@ -100,9 +96,7 @@ class ApiPerformanceTest extends TestCase
 
     public function test_concurrent_requests_performance(): void
     {
-
-        $user = User::factory()->create();
-        Sanctum::actingAs($user);
+        $this->actingAsUserWith(['users.view']);
 
         $startTime = microtime(true);
 

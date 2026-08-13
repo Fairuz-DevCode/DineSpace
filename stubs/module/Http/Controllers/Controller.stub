@@ -14,6 +14,7 @@ use App\Modules\{{module}}\Application\DTO\{{module}}DTO;
 use App\Modules\{{module}}\Infrastructure\Http\Requests\Create{{module}}Request;
 use App\Modules\{{module}}\Infrastructure\Http\Requests\Update{{module}}Request;
 use App\Modules\{{module}}\Infrastructure\Http\Resources\{{module}}Resource;
+use App\Modules\{{module}}\Infrastructure\Models\{{module}};
 use Illuminate\Http\JsonResponse;
 
 class {{module}}Controller extends AbstractCrudController
@@ -52,6 +53,15 @@ class {{module}}Controller extends AbstractCrudController
     protected function getEntityLabel(): string
     {
         return '{{module}}';
+    }
+
+    /**
+     * Model the CRUD policy is resolved from. Used by AbstractCrudController
+     * for the class-level `viewAny` and `create` authorization checks.
+     */
+    protected function getModelClass(): string
+    {
+        return {{module}}::class;
     }
 
     public function store(Create{{module}}Request $request): JsonResponse

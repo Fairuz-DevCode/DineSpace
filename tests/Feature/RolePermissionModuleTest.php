@@ -8,7 +8,6 @@ use App\Modules\Permission\Infrastructure\Models\Permission;
 use App\Modules\Role\Infrastructure\Models\Role;
 use App\Modules\User\Infrastructure\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class RolePermissionModuleTest extends TestCase
@@ -18,11 +17,10 @@ class RolePermissionModuleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $user = User::factory()->create();
-        Permission::factory()->create(['name' => 'manage-roles', 'guard_name' => 'api']);
-        Permission::factory()->create(['name' => 'manage-permissions', 'guard_name' => 'api']);
-        $user->givePermissionTo(['manage-roles', 'manage-permissions']);
-        Sanctum::actingAs($user);
+        $this->actingAsUserWith([
+            ...$this->crudPermissions('roles'),
+            ...$this->crudPermissions('permissions'),
+        ]);
     }
 
     public function test_role_can_be_created()

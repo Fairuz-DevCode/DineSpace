@@ -18,7 +18,7 @@ class MakeModuleCommand extends Command
         {--relations= : Eloquent relationships, e.g. user:belongsTo:User}
         {--exceptions : Generate exception classes}
         {--observers : Generate observer stubs}
-        {--policies : Generate policy stubs}
+        {--policies : Deprecated, no-op. The policy is always generated}
         {--events : Generate event and listener classes}
         {--enum : Generate enum class}
         {--notifications : Generate notification classes}';
@@ -69,7 +69,6 @@ class MakeModuleCommand extends Command
                 options: [
                     'exceptions' => 'Exception classes',
                     'observers' => 'Observer stubs',
-                    'policies' => 'Policy stubs',
                     'events' => 'Event and Listener classes',
                     'enum' => 'Enum class',
                     'notifications' => 'Notification classes',
@@ -90,7 +89,6 @@ class MakeModuleCommand extends Command
             'relations' => $this->fieldsToString($relations),
             'exceptions' => in_array('exceptions', $features, true),
             'observers' => in_array('observers', $features, true),
-            'policies' => in_array('policies', $features, true),
             'events' => in_array('events', $features, true),
             'enum' => in_array('enum', $features, true),
             'notifications' => in_array('notifications', $features, true),
@@ -126,7 +124,6 @@ class MakeModuleCommand extends Command
             'relations' => $this->option('relations') ?? '',
             'exceptions' => $this->option('exceptions'),
             'observers' => $this->option('observers'),
-            'policies' => $this->option('policies'),
             'events' => $this->option('events'),
             'enum' => $this->option('enum'),
             'notifications' => $this->option('notifications'),

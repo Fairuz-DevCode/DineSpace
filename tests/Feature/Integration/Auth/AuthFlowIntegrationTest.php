@@ -115,24 +115,12 @@ class AuthFlowIntegrationTest extends TestCase
             'guard_name' => 'api',
         ]);
 
-        $permission = \App\Modules\Permission\Infrastructure\Models\Permission::create([
-            'name' => 'manage-users',
-            'guard_name' => 'api',
-        ]);
-
-        \App\Modules\Permission\Infrastructure\Models\Permission::create([
-            'name' => 'manage-roles',
-            'guard_name' => 'api',
-        ]);
-
-        \App\Modules\Permission\Infrastructure\Models\Permission::create([
-            'name' => 'manage-permissions',
-            'guard_name' => 'api',
-        ]);
-
         $user->assignRole($role);
-        $user->givePermissionTo($permission);
-        $user->givePermissionTo(['manage-roles', 'manage-permissions']);
+        $this->grantPermissions($user, [
+            ...$this->crudPermissions('users'),
+            ...$this->crudPermissions('roles'),
+            ...$this->crudPermissions('permissions'),
+        ]);
 
         Sanctum::actingAs($user);
 

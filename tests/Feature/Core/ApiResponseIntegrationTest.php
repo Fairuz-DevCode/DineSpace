@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Core;
 
-use App\Modules\Permission\Infrastructure\Models\Permission;
 use App\Modules\User\Infrastructure\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class ApiResponseIntegrationTest extends TestCase
@@ -19,11 +17,11 @@ class ApiResponseIntegrationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->user = User::factory()->create();
-        Permission::factory()->create(['name' => 'manage-roles', 'guard_name' => 'api']);
-        Permission::factory()->create(['name' => 'manage-permissions', 'guard_name' => 'api']);
-        $this->user->givePermissionTo(['manage-roles', 'manage-permissions']);
-        Sanctum::actingAs($this->user);
+        $this->user = $this->actingAsUserWith([
+            ...$this->crudPermissions('users'),
+            ...$this->crudPermissions('roles'),
+            ...$this->crudPermissions('permissions'),
+        ]);
     }
 
     public function test_user_index_returns_paginated_response_structure(): void

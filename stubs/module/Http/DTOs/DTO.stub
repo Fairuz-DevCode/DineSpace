@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\{{module}}\Application\DTO;
 
+use App\Modules\Core\Application\Contracts\DtoInterface;
 use Illuminate\Http\Request;
 
 /**
  * Data Transfer Object for {{module}} operations.
  *
  * This DTO is used to transfer {{moduleVar}} data between layers of the application.
+ * DtoInterface is required by AbstractCreateAction / AbstractUpdateAction.
  */
-readonly class {{module}}DTO
+readonly class {{module}}DTO implements DtoInterface
 {
     /**
      * Create a new {{module}}DTO instance.

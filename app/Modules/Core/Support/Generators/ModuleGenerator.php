@@ -58,10 +58,13 @@ class ModuleGenerator
             $this->trackFile($tracker, $moduleName, "Infrastructure/Observers/{$moduleName}Observer.php");
         }
 
-        if (! empty($options['policies'])) {
-            $this->policyGenerator->generate($moduleName);
-            $this->trackFile($tracker, $moduleName, "Infrastructure/Policies/{$moduleName}Policy.php");
-        }
+        // Always generated, never opt-in: AbstractCrudController authorizes every
+        // CRUD action and the module service provider always registers the policy.
+        // Without a policy class Gate resolves no ability and the module answers
+        // 403 on every endpoint.
+        $table = is_string($options['table'] ?? null) ? $options['table'] : null;
+        $this->policyGenerator->generate($moduleName, $table);
+        $this->trackFile($tracker, $moduleName, "Infrastructure/Policies/{$moduleName}Policy.php");
 
         if (! empty($options['events'])) {
             $this->eventGenerator->generate($moduleName);
