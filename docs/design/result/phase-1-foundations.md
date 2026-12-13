@@ -2,11 +2,18 @@
 
 Standar desain resmi **DineBook** yang telah diimplementasikan pada [dinebook.figcraft](../../../.figcraft/dinebook.figcraft) (`01 - Foundations`, 8 editorial specimen boards, **219 variables** dalam 4 collections: `Brand`, `Alias`, `Mapped`, `Responsive`) dan menjadi acuan tunggal untuk Tailwind CSS v4 (`@theme`) + `@base-ui/react` di `frontend/`.
 
-## 0. FigCraft Variable Architecture (219 Variables)
-- **`Brand` (87)**: `typography/*`, `color/peach|red|amber|green|stone|blue` (`100–800` + `base/white|black`), `scale/*` (`spacing`, `radius`, `stroke`, `icon`, `motion`, `zIndex`).
-- **`Alias` (65)**: `primary/*`, `neutral/*`, `success/*`, `error/*`, `warning/*`, `information/*`, `border-width/*`, `border-radius/*` (*aliased* ke `Brand`).
-- **`Mapped` (36, modes `light` & `dark`)**: `Text/*`, `Icons/*`, `Surface/*`, `Borders/*` (*aliased* ke `Alias` dengan kontras terverifikasi).
-- **`Responsive` (31, modes `Desktop` 1440, `Tablet` 768, `Mobile` 390)**: `Device Size`, `H1–H6`, dan `Paragraph lg/md/sm/xsm`.
+## 0. FigCraft Variable Architecture (219 Variables · Production 4-Tier)
+- **`Brand` (73 — Raw Primitives)**:
+  - `typography/font-family/*` (`Satoshi`, `Satoshi`, `ui-monospace`) & `typography/font-weight/*` (`400–700`)
+  - `color/peach|red|amber|green|stone|blue` (`100–800` + `base/white|black`)
+  - `scale/*` netral (`0: 0`, `25: 1`, `50: 2`, `100: 4`, `150: 6`, `200: 8`, `300: 12`, `400: 16`, `500: 20`, `600: 24`, `700: 28`, `800: 32`, `900: 40`, `1000: 48`, `1100: 64`, `full: 999`)
+- **`Alias` (73 — Semantic Roles, *aliased* ke `Brand`)**:
+  - `primary/*`, `neutral/*`, `success/*`, `error/*`, `warning/*`, `information/*`
+  - `border-width/*` (`none`, `thin`, `thick`, `heavy`), `border-radius/*` (`sm`, `md`, `lg`, `xl`, `full`), `spacing/*` (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`)
+- **`Mapped` (36, modes `light` & `dark`, *aliased* ke `Alias`)**:
+  - `Text/*`, `Icons/*`, `Surface/*`, `Borders/*` dengan kontras terverifikasi
+- **`Responsive` (37, modes `Desktop` 1440, `Tablet` 768, `Mobile` 390)**:
+  - `Device Size`, `Grid/Columns|Margin|Gutter`, `Icon/sm|md|lg`, `H1–H6`, dan `Paragraph lg/md/sm/xsm`
 
 ---
 
