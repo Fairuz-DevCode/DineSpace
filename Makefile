@@ -1,78 +1,57 @@
-# Makefile for Modular Laravel
+.PHONY: help dev generate-dto docker-setup docker-test docker-stop docker-restart docker-logs test phpstan pint migrate seed setup
 
-.PHONY: help docker-setup docker-test docker-stop docker-restart docker-logs test phpstan pint migrate seed
-
-# Default target
 help: ## Show this help message
-	@echo "Modular Laravel - Available Commands:"
+	@echo "Dine Space - Available commands:"
 	@echo ""
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
-# Docker commands
-docker-setup: ## Setup Docker environment and run migrations/seeders
-	@echo "🐳 Setting up Docker environment..."
-	@./docker-setup.sh
+dev: ## Run frontend and backend dev servers
+	@trap 'kill 0' EXIT; \
+	(cd backend && php artisan serve) & \
+	(cd frontend && npm run dev) & \
+	wait
 
-docker-test: ## Run all tests in Docker environment
-	@echo "🧪 Running tests in Docker..."
-	@docker compose exec app php artisan test
+generate-dto: ## Generate PHP DTOs from shared/openapi.json
+	@cd frontend && npm run openapi:generate
+	@node scripts/generate-php-dto.mjs
+
+docker-setup: ## Setup Docker environment
+	@echo "Setting up Docker environment..."
+	@./docker/docker-setup.sh
+
+docker-test: ## Run all tests in Docker
+	@echo "Running tests in Docker..."
+	@docker compose -f docker/docker-compose.yml exec app php artisan test
 
 docker-stop: ## Stop Docker containers
-	@echo "🛑 Stopping Docker containers..."
-	@docker compose down
+	@echo "Stopping Docker containers..."
+	@docker compose -f docker/docker-compose.yml down
 
 docker-restart: ## Restart Docker containers
-	@echo "🔄 Restarting Docker containers..."
-	@docker compose restart
+	@echo "Restarting Docker containers..."
+	@docker compose -f docker/docker-compose.yml restart
 
 docker-logs: ## Show Docker logs
-	@echo "📋 Showing Docker logs..."
-	@docker compose logs -f
+	@echo "Showing Docker logs..."
+	@docker compose -f docker/docker-compose.yml logs -f
 
-# Development commands
 test: ## Run PHPUnit tests
-	@echo "🧪 Running tests..."
-	@php artisan test
+	@echo "Running tests..."
+	@cd backend && php artisan test
 
 phpstan: ## Run PHPStan static analysis
-	@echo "🔍 Running PHPStan..."
-	@vendor/bin/phpstan analyse
+	@echo "Running PHPStan..."
+	@cd backend && vendor/bin/phpstan analyse
 
-pint: ## Run Laravel Pint code formatting
-	@echo "🎨 Running Pint..."
-	@vendor/bin/pint
+pint: ## Run Laravel Pint code formatter
+	@echo "Running Pint..."
+	@cd backend && vendor/bin/pint
 
 migrate: ## Run database migrations
-	@echo "🗄️ Running migrations..."
-	@php artisan migrate --seed
+	@echo "Running migrations..."
+	@cd backend && php artisan migrate --seed
 
-seed: ## Run database seeders
-	@echo "🌱 Running seeders..."
-	@php artisan db:seed
-
-# Quick setup for local development
-setup: ## Quick setup for local development (without Docker)
-	@echo "⚡ Quick local setup..."
-	@composer install
-	@cp .env.example .env
-	@php artisan key:generate
-	@php artisan migrate --seed
-	@php artisan migrate
-	@php artisan l5-swagger:generate
-	@echo "✅ Local setup completed!"
-
-# Clean commands
-clean: ## Clean cache and temporary files
-	@echo "🧹 Cleaning cache..."
-	@php artisan optimize:clear
-	@php artisan config:clear
-	@php artisan route:clear
-	@php artisan view:clear
-
-# Production commands
-build: ## Build for production
-	@echo "🏗️ Building for production..."
-	@composer install --no-dev --optimize-autoloader
-	@php artisan config:cache
-	@php artisan route:cache
-	@php artisan view:cache
+setup: ## Quick setup for local development
+	@echo "Quick local setup..."
+	@cd backend && composer install
+	@cd frontend && npm install

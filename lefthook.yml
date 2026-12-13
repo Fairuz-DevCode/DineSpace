@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: frontend-lint
+      root: frontend/
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npx eslint {staged_files}
+
+    - name: frontend-format
+      root: frontend/
+      glob: "*.{js,ts,jsx,tsx,json,css,md}"
+      run: npx prettier --check {staged_files}
+
+    - name: backend-pint
+      root: backend/
+      glob: "*.php"
+      run: ./vendor/bin/pint --test {staged_files}

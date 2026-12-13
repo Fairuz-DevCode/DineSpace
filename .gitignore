@@ -1,9 +1,11 @@
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/storage/*.key
-/vendor
+node_modules/
+dist/
+.tanstack/
+/backend/public/build
+/backend/public/hot
+/backend/public/storage
+/backend/storage/*.key
+vendor/
 .env
 .env.backup
 .env.production
