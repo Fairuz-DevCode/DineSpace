@@ -17,7 +17,7 @@
 2. **02 · Form Inputs & Controls**
    - `Input Field` (`187`) — `Default`, `Focus`, `Error`, `Disabled`
    - `Search Input` (`925`) — `State=Empty` (with `⌘K` hint) | `State=Filled`
-   - `Number Stepper` (`926`) — `State=Default | MinReached` (44px touch height)
+   - `Number Stepper` (`926`) — `State=Default | MinReached` (compact `36px` height, `28×28` `-`/`+` buttons, `gap: 10`, numeric value `"2"`/`"1"`)
    - `Select Trigger` (`927`) — `State=Placeholder | Filled | Error`
    - `Textarea` (`904`) — Multi-line dietary/special request field with `0 / 200` character counter
    - `Checkbox` (`928`) — `State=Unchecked | Checked`
@@ -27,13 +27,13 @@
 3. **03 · Selection Pills, Chips & Navigation Atoms**
    - `Time Slot Chip` (`194`) — `Default`, `Selected`, `Disabled`
    - `Filter Chip` (`952`) — `State=Inactive | Active` (removable tag)
-   - `Tab Trigger` (`953`) — `Style=Underline | Pill` × `State=Active | Inactive`
+   - `Tab Trigger` (`953`) — `Style=Underline | Pill` × `State=Active | Inactive` (transparent `fill: none` on `Pill + Inactive`)
    - `Pagination Item` (`954`) — `State=Active | Default`
    - `Breadcrumb Item` (`948`) — `Home / Floor Plan`
 
 4. **04 · Status, Badges & Data Display Atoms**
    - `Status Badge` (`169`) — `Available`, `Reserved`, `Occupied`, `Pending`, `Paid`, `Expired`, `Cancelled`
-   - `2D Table Node` (`303`) — `Round`, `Square`, `Rectangle` × `Available | Selected | Reserved | Occupied`
+   - `2D Table Node` (`303`) — Top-down architectural furniture (`Round`, `Square`, `Rectangle` × `Available | Selected | Reserved | Occupied`) with per-seat chairs (`4` chairs on Round, `2` on Square, `8` on Rectangle)
    - `Avatar` (`972`) — `Size=md (40px) | sm (32px)` with online presence dot
    - `Price / Currency` (`973`) — `Variant=Normal | Discount` (IDR formatting)
    - `Rating Star & Score` (`965`) — 5-point star icon + `4.9 (128)`

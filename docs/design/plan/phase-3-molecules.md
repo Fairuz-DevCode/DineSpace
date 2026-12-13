@@ -17,12 +17,12 @@
 
 ## 2. Navigation & Filtering Molecules
 - **Top Navigation Bar**:
-  - Mobile (`390px`): `DineBook` logo, `Find Booking` pill, hamburger menu.
+  - Mobile (`390px`): `DineBook` logo mark + `44×44` hamburger menu trigger.
   - Desktop (`1440px`): Logo, links (`Reserve`, `Menu`, `My Booking`), `Admin`, Primary CTA (`Book a Table` `#fad7b4`).
 - **Breadcrumb Trail**: `Home > Reservations > DB-2026-8412`.
 - **Pagination Controls**: *"Showing 1–10 of 120"* + page number items + `Prev` / `Next`.
 - **Filter Chip Bar**: Horizontal scrollable chips (`Indoor`, `Outdoor`, `VIP`, `Paid`, `Pending`) + `Reset`.
-- **Segmented Tab Switcher**: `Tabs.Root` + `Tabs.List` + `Tabs.Tab` untuk Area Filter (`All`, `Indoor`, `Outdoor`, `VIP`) dengan active indicator `#fad7b4`.
+- **Segmented Tab Switcher**: `Tabs.Root` + `Tabs.List` + `Tabs.Tab` untuk Area Filter (`All`, `Indoor`, `Outdoor`, `VIP`) dalam pill bar putih bersih (`Surface/default` + `Borders/default`) dengan active pill `#fad7b4`.
 
 ## 3. Cards & Data Display Molecules
 - **KPI / Stat Summary Card**: Occupancy rate (`78%`), Daily bookings (`42`), Revenue (`Rp 4.2M`) + trend badge.
@@ -38,6 +38,7 @@
 - **Empty State Block**: No tables available for selected slot + `Join Waitlist` CTA.
 - **Confirmation Prompt Box**: Cancel reservation confirmation (`Keep Booking` vs `Confirm Cancel`).
 - **Countdown Banner**: Clock icon + *"Table held for payment"* + `14:59` countdown pill.
+- **Skeleton List Row & Skeleton Card**: Composed from `Skeleton Placeholder` (`Avatar` / `CardBlock` + staggered `TextLine`s) untuk loading state daftar reservasi dan kartu menu.
 
 ## 5. Interactive Selection Molecules
 - **Selection Option Card**: Payment mode (`Table Deposit Rp 50,000` vs `Pre-order Menu`).
