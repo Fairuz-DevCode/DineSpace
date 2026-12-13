@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\{{module}}\Application\Actions;
+
+use App\Modules\Core\Application\Actions\AbstractGetAllAction;
+use App\Modules\{{module}}\Infrastructure\Repositories\{{class}}RepositoryInterface;
+
+class GetAll{{class}}Action extends AbstractGetAllAction
+{
+    public function __construct({{class}}RepositoryInterface $repository)
+    {
+        parent::__construct($repository);
+    }
+}

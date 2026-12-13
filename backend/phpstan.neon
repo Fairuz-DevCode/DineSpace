@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    paths:
+        - app/
+
+    level: 8
+    treatPhpDocTypesAsCertain: false
+
+    # Report unused ignore entries
+    reportUnmatchedIgnoredErrors: false
+
+    # Ignore covariant return type issues for repository interfaces and relationships
+    ignoreErrors:
+        - '#Return type.*of method.*paginate\(\) should be compatible#'
+        - '#Method.*should return.*BelongsToMany.*but returns#'
+        - '#Method.*should return.*MorphToMany.*but returns#'
+        - '#Function (form|multiselect|outro) not found#'

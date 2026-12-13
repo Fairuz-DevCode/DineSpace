@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\{{module}}\Application\Actions;
+
+use App\Modules\Core\Application\Actions\AbstractGetByIdAction;
+use App\Modules\{{module}}\Infrastructure\Repositories\{{class}}RepositoryInterface;
+
+class GetById{{class}}Action extends AbstractGetByIdAction
+{
+    public function __construct({{class}}RepositoryInterface $repository)
+    {
+        parent::__construct($repository);
+    }
+}

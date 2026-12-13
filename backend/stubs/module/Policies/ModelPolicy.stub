@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\{{module}}\Infrastructure\Policies;
+
+use App\Modules\{{module}}\Infrastructure\Models\{{module}};
+use App\Modules\User\Infrastructure\Models\User;
+
+/**
+ * Authorization policy for {{module}}.
+ *
+ * Registered via {{module}}ModuleServiceProvider::getModuleConfig() and invoked
+ * by AbstractCrudController on every CRUD action. Permissions follow the
+ * kit-wide `<table>.<action>` convention and must exist for the `api` guard —
+ * add them to DatabaseSeeder, otherwise every endpoint returns 403.
+ *
+ * Required permissions: {{table}}.view, {{table}}.create, {{table}}.update, {{table}}.delete
+ */
+final class {{module}}Policy
+{
+    /**
+     * Determine whether the user can list models.
+     */
+    public function viewAny(User $user): bool
+    {
+        return $user->hasPermissionTo('{{table}}.view');
+    }
+
+    /**
+     * Determine whether the user can view the model.
+     */
+    public function view(User $user, {{module}} $model): bool
+    {
+        return $user->hasPermissionTo('{{table}}.view');
+    }
+
+    /**
+     * Determine whether the user can create models.
+     */
+    public function create(User $user): bool
+    {
+        return $user->hasPermissionTo('{{table}}.create');
+    }
+
+    /**
+     * Determine whether the user can update the model.
+     */
+    public function update(User $user, {{module}} $model): bool
+    {
+        return $user->hasPermissionTo('{{table}}.update');
+    }
+
+    /**
+     * Determine whether the user can delete the model.
+     */
+    public function delete(User $user, {{module}} $model): bool
+    {
+        return $user->hasPermissionTo('{{table}}.delete');
+    }
+
+    /**
+     * Determine whether the user can restore the model.
+     *
+     * Shares the delete permission. Split this out if restore needs to be
+     * granted independently.
+     */
+    public function restore(User $user, {{module}} $model): bool
+    {
+        return $user->hasPermissionTo('{{table}}.delete');
+    }
+
+    /**
+     * Determine whether the user can permanently delete the model.
+     *
+     * Shares the delete permission. Consider a dedicated
+     * `{{table}}.force-delete` permission if this needs to be more privileged.
+     */
+    public function forceDelete(User $user, {{module}} $model): bool
+    {
+        return $user->hasPermissionTo('{{table}}.delete');
+    }
+}

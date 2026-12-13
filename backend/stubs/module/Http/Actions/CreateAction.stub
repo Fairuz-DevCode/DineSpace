@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\{{module}}\Application\Actions;
+
+use App\Modules\Core\Application\Actions\AbstractCreateAction;
+use App\Modules\{{module}}\Infrastructure\Repositories\{{class}}RepositoryInterface;
+{{event_imports}}
+
+class Create{{class}}Action extends AbstractCreateAction
+{
+    public function __construct({{class}}RepositoryInterface $repository)
+    {
+        parent::__construct($repository);
+    }
+
+{{event_method_created}}
+}

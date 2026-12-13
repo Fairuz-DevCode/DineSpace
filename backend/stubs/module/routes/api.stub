@@ -1,0 +1,8 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\{{module}}\Infrastructure\Http\Controllers\{{module}}Controller;
+use Illuminate\Support\Facades\Route;
+
+Route::crud('{{table}}', {{module}}Controller::class);
