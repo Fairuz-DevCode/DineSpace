@@ -9,7 +9,7 @@ Standar desain resmi **DineBook** yang telah diimplementasikan pada [dinebook.fi
   - `scale/*` netral (`0: 0`, `25: 1`, `50: 2`, `100: 4`, `150: 6`, `200: 8`, `300: 12`, `400: 16`, `500: 20`, `600: 24`, `700: 28`, `800: 32`, `900: 40`, `1000: 48`, `1100: 64`, `full: 999`)
 - **`Alias` (73 — Semantic Roles, *aliased* ke `Brand`)**:
   - `primary/*`, `neutral/*`, `success/*`, `error/*`, `warning/*`, `information/*`
-  - `border-width/*` (`none`, `thin`, `thick`, `heavy`), `border-radius/*` (`sm`, `md`, `lg`, `xl`, `full`), `spacing/*` (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`)
+  - `border-width/*` (`none`, `thin`, `thick`, `heavy`), `border-radius/*` (`sm`, `md`, `lg`, `xl`, `full`), `spacing/*` (`xs`–`3xl`, *spasi komponen tetap*)
 - **`Mapped` (36, modes `light` & `dark`, *aliased* ke `Alias`)**:
   - `Text/*`, `Icons/*`, `Surface/*`, `Borders/*` dengan kontras terverifikasi
 - **`Responsive` (37, modes `Desktop` 1440, `Tablet` 768, `Mobile` 390)**:

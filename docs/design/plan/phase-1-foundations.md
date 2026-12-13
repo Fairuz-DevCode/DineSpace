@@ -29,7 +29,7 @@ Blueprint standar **Phase 1** yang bersifat *project-agnostic* untuk membangun f
 - **Colors**: `primary/*`, `neutral/*`, `success/*`, `warning/*`, `error/*`, `information/*` (termasuk `default`, `hover`, `foreground`)
 - **Border Width**: `none → scale/0`, `thin → scale/25`, `thick → scale/50`, `heavy → scale/100`
 - **Border Radius**: `sm → scale/150`, `md → scale/200`, `lg → scale/300`, `xl → scale/400`, `full → scale/full`
-- **Spacing**: `xs → scale/100`, `sm → scale/200`, `md → scale/400`, `lg → scale/600`, `xl → scale/800`, `2xl → scale/1000`, `3xl → scale/1100`
+- **Spacing**: `xs → scale/100`, `sm → scale/200`, `md → scale/400`, `lg → scale/600`, `xl → scale/800`, `2xl → scale/1000`, `3xl → scale/1100` *(spasi komponen yang nilainya tetap di semua layar)*
 
 ### Collection 3: `Mapped` (`light` & `dark` Modes — *Aliased* ke `Alias`)
 - **Text**: `headings`, `body`, `muted`, `action`, `action-hover`, `disabled`, `information`, `error`, `warning`, `success`, `on-action`
