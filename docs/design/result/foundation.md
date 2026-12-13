@@ -1,6 +1,12 @@
 # DineBook — Design System & Foundation Standards
 
-Standar desain resmi **DineBook** sebagai acuan tunggal untuk FigCraft (`.figcraft/dinebook.figcraft`) dan implementasi Tailwind CSS v4 (`@theme`) + `@base-ui/react` di `frontend/`.
+Standar desain resmi **DineBook** yang telah diimplementasikan pada [dinebook.figcraft](../../../.figcraft/dinebook.figcraft) (`01 - Foundations`, 8 editorial specimen boards, **219 variables** dalam 4 collections: `Brand`, `Alias`, `Mapped`, `Responsive`) dan menjadi acuan tunggal untuk Tailwind CSS v4 (`@theme`) + `@base-ui/react` di `frontend/`.
+
+## 0. FigCraft Variable Architecture (219 Variables)
+- **`Brand` (87)**: `typography/*`, `color/peach|red|amber|green|stone|blue` (`100–800` + `base/white|black`), `scale/*` (`spacing`, `radius`, `stroke`, `icon`, `motion`, `zIndex`).
+- **`Alias` (65)**: `primary/*`, `neutral/*`, `success/*`, `error/*`, `warning/*`, `information/*`, `border-width/*`, `border-radius/*` (*aliased* ke `Brand`).
+- **`Mapped` (36, modes `light` & `dark`)**: `Text/*`, `Icons/*`, `Surface/*`, `Borders/*` (*aliased* ke `Alias` dengan kontras terverifikasi).
+- **`Responsive` (31, modes `Desktop` 1440, `Tablet` 768, `Mobile` 390)**: `Device Size`, `H1–H6`, dan `Paragraph lg/md/sm/xsm`.
 
 ---
 

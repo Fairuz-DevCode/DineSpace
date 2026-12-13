@@ -45,12 +45,13 @@
 
 ---
 
-## 2. Canvas Layers on `01 - Foundations` (8 Separate Top-Level Frames)
-1. `01 - Color System` — 6 vertical `800 → 100` color ramps (`Primary`, `Error`, `Warning`, `Success`, `Base / Neutral`, `Info`)
-2. `02 - Typography` — `Satoshi` Display, `H1–H6`, `Body`, `Caption`
-3. `03 - Spacing & Layout Grid` — `4–64px` scale + Mobile (4-col) / Tablet (8-col) / Desktop (12-col)
-4. `04 - Elevation & Shadows` — `shadow-sm`, `shadow-md`, `shadow-lg` + `backdrop-blur`
-5. `05 - Border Radius & Stroke` — `6px`, `8px`, `12px`, `16px`, `full` + `1px`, `1.5px`, `2px`
-6. `06 - Iconography & Imagery` — `lucide-react` (`12–32px`, `1.5px/2px`) + `16:9`, `4:3`, `1:1`
-7. `07 - Motion & Transitions` — `150ms` snappy, `200ms` default, `300ms` modal/drawer
-8. `08 - Z-Index Scale` — `base (0)`, `dropdown (20)`, `sticky (30)`, `overlay (40)`, `modal (50)`, `toast (60)`
+## 2. Canvas Layers on `01 - Foundations` (8 Editorial Specimen Boards)
+Setiap layer top-level wajib memakai template *editorial specimen* (`width: 920px`, `padding: 32px`, `cornerRadius: 16px`, `stroke: #E6DFD6`, overline `11px Bold` + title `22px Bold`):
+1. `01 - Color System` — 6 kolom gradasi vertikal `800 → 100` (`Primary`, `Error`, `Warning`, `Success`, `Base / Neutral`, `Info`).
+2. `02 - Typography` — Tabel spesimen 2 kolom (`180px` metadata ukuran/weight di kiri + *live sample* di kanan dengan *hairline divider* + badge `Aa`).
+3. `03 - Spacing & Layout Grid` — Bar visual proporsional `4–64px` (`#FAD7B4`) + diagram wireframe kolom **Mobile (4-col)**, **Tablet (8-col)**, dan **Desktop (12-col)**.
+4. `04 - Elevation & Shadows` — Panggung `#FAF8F5` (`clip: false`, `padding: 32px`) dengan kartu mengambang `shadow-sm`, `shadow-md`, `shadow-lg`.
+5. `05 - Border Radius & Stroke` — Kartu preview lengkungan (`6px`–`999px`) dengan ketebalan garis `1px`, `1.5px`, `2px`.
+6. `06 - Iconography & Imagery` — Kotak skala ikon proporsional (`12–32px`) dan frame rasio aspek (`16:9`, `4:3`, `1:1`).
+7. `07 - Motion & Transitions` — Track bar visual durasi (`150ms`, `200ms`, `300ms`) + kurva `cubic-bezier`.
+8. `08 - Z-Index Scale` — Susunan tumpukan vertikal dari `z-60 · toast` hingga `z-0 · base`.
