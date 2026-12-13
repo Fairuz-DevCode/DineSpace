@@ -7,12 +7,14 @@ Standar desain resmi **DineBook** sebagai acuan tunggal untuk FigCraft (`.figcra
 ## 1. Color System (Sistem Warna)
 
 ### 1.1 Brand / Accent Colors
-| Token | Hex | Usage |
+| Token | Hex / Value | Usage |
 | :--- | :--- | :--- |
-| `--color-accent` | `#fad7b4` | Primary CTA, selected time slot, selected table highlight |
-| `--color-accent-hover` | `#f4c79a` | Hover / active state for primary CTA |
-| `--color-accent-subtle` | `#fef3e8` | Soft tinted highlight background |
-| `--color-accent-foreground` | `#241a12` | High-contrast text & icon on `#fad7b4` |
+| `--color-accent` | `#E0533C` | Primary CTA, active radio/checkbox/switch, selected states |
+| `--color-accent-gradient` | `linear-gradient(135deg, #E0533C 0%, #F2A33A 100%)` | Hero CTA and primary highlights |
+| `--color-accent-hover` | `#C8422C` | Hover / active state for primary CTA |
+| `--color-accent-fg` | `#FFFFFF` | High-contrast white text & icon on `#E0533C` |
+| `--color-accent-soft` | `#FDE8D7` (alt `#FAD7B4`) | Soft badge background, selected time slot chip, active tab pill (with `#8F2D1C` or `#1C1917` text) |
+| `--color-accent-subtle` | `#FBF3EB` | Subtle tinted surface highlight |
 
 ### 1.2 Neutral / Surface Colors
 | Token | Light Mode | Dark Mode | Usage |
@@ -78,7 +80,7 @@ Standar desain resmi **DineBook** sebagai acuan tunggal untuk FigCraft (`.figcra
 - **Stroke / Border Weight**:
   - `1px`: Default card borders, dividers, inactive inputs.
   - `1.5px`: Selected time slots, 2D table nodes.
-  - `2px`: Focus rings (`#241a12`) & selected 2D table highlight.
+  - `2px`: Focus rings (`#E0533C`) & selected 2D table highlight.
 
 ---
 

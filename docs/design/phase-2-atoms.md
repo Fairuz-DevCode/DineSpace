@@ -8,7 +8,7 @@
 ---
 
 ## 1. Action & Trigger Atoms
-- **Button**: `primary` (`#fad7b4`), `secondary`, `outline`, `ghost`, `soft`, `destructive`, `link`; states `default | hover | active | focus | disabled | loading`; sizes `xs (28px) | sm (36px) | md (40px) | lg (48px)`; `leadingIcon` / `trailingIcon`.
+- **Button**: `primary` (`#E0533C` + `#FFFFFF` text, hover `#C8422C`), `secondary`, `outline`, `ghost`, `soft`, `destructive`, `link`; states `default | hover | active | focus | disabled | loading`; sizes `xs (28px) | sm (36px) | md (40px) | lg (48px)`; `leadingIcon` / `trailingIcon`.
 - **Icon Button**: `primary | secondary | outline | ghost | destructive`; shapes `rounded-square | circle`; wajib `aria-label`.
 - **Link / Anchor**: `primary | neutral | muted`; underline `always | hover | never`; external arrow icon support.
 - **Copy Button / Trigger**: states `idle | copied` (e.g., copy Booking Code `DB-2026-8412`).
@@ -32,7 +32,7 @@
 - **Tab Trigger**: `underline | pill | segmented` × `active | hover | disabled`, optional `icon` & `badgeCount` (Area Tabs: `All`, `Indoor`, `Outdoor`, `VIP`).
 - **Pagination Item**: page numbers (`active | default`), `prev`, `next`, `ellipsis`.
 - **Breadcrumb Item & Separator**: parent links, active page text, separator icon/char.
-- **Time Slot Chip (DineBook)**: `default | selected (#fad7b4) | disabled` for 30-min intervals (`18:30`, `19:00`).
+- **Time Slot Chip (DineBook)**: `default | selected (#FDE8D7 bg, #E0533C border, #8F2D1C text) | disabled` for 30-min intervals (`18:30`, `19:00`).
 
 ## 4. Status, Badges & Data Display Atoms
 - **Status Badge**: `neutral | primary | success | warning | danger | info` × `solid | soft | outline` + status dot (`Available`, `Reserved`, `Occupied`, `Pending`, `Paid`, `Expired`, `Cancelled`).
@@ -43,7 +43,7 @@
 - **Rating Star / Score**: `empty | half | full` star + score.
 - **Kbd (Keyboard Shortcut Badge)**: `Ctrl + K`, `Esc`, `⌘K`.
 - **Divider / Separator**: `horizontal | vertical` × `solid | dashed | dotted` + optional center label.
-- **2D Table Node (DineBook)**: `Round | Square | Rectangle` × `Available | Selected (#fad7b4) | Reserved | Occupied` with concentric tabletop (`outerRadius = innerRadius + padding + border`), subtle `dropShadow`, status dot, `TableNumber`, and `Seats` (`4 seats`).
+- **2D Table Node (DineBook)**: `Round | Square | Rectangle` × `Available | Selected (#FDE8D7 bg, #E0533C border, #8F2D1C text) | Reserved | Occupied` with concentric tabletop (`outerRadius = innerRadius + padding + border`), subtle `dropShadow`, status dot, `TableNumber`, and `Seats` (`4 seats`).
 
 ## 5. Feedback, Loading & Overlay Atoms
 - **Spinner**: loading spinner in `sm | md | lg` and semantic colors.
