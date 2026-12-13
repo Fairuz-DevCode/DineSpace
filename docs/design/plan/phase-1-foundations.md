@@ -2,7 +2,7 @@
 
 **Target File**: `.figcraft/dinebook.figcraft`  
 **FigCraft Page**: `01 - Foundations` (8 separate top-level layers)  
-**Standards Result**: [docs/design/result/foundation.md](../result/foundation.md)  
+**Standards Result**: [docs/design/result/phase-1-foundations.md](../result/phase-1-foundations.md)  
 **Reference**: Tailwind CSS v4 `@theme` CSS-first configuration (Context7 `/tailwindlabs/tailwindcss.com`)
 
 ---

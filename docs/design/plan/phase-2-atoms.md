@@ -2,7 +2,7 @@
 
 **Target File**: `.figcraft/dinebook.figcraft`  
 **FigCraft Page**: `02 - Atoms`  
-**Standards Source**: [docs/atoms.md](../../atoms.md) & [docs/design/result/foundation.md](../result/foundation.md)  
+**Standards Source**: [docs/atoms.md](../../atoms.md) & [docs/design/result/phase-1-foundations.md](../result/phase-1-foundations.md)  
 **Reference**: `@base-ui/react` (`Button`, `Field`, `Select.Trigger`, `Tabs`) & `class-variance-authority`
 
 ---
