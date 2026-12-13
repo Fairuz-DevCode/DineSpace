@@ -2,7 +2,7 @@
 
 **Target File**: `.figcraft/dinebook.figcraft`  
 **FigCraft Page**: `04 - Organisms`  
-**Standards Source**: [docs/organisms.md](../organisms.md), [docs/molecules.md](../molecules.md), & [docs/atoms.md](../atoms.md)  
+**Standards Source**: [docs/organisms.md](../../organisms.md), [docs/molecules.md](../../molecules.md), & [docs/atoms.md](../../atoms.md)  
 **Reference**: `@base-ui/react` (`Dialog.Root` / `Dialog.Popup`, `Tabs`, `Select`)
 
 ---

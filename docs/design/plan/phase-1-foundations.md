@@ -2,7 +2,7 @@
 
 **Target File**: `.figcraft/dinebook.figcraft`  
 **FigCraft Page**: `01 - Foundations`  
-**Standards Source**: [docs/foundation/design-system.md](../foundation/design-system.md)  
+**Standards Source**: [docs/design/result/foundation.md](../result/foundation.md)  
 **Reference**: Tailwind CSS v4 `@theme` CSS-first configuration (Context7 `/tailwindlabs/tailwindcss.com`)
 
 ---
