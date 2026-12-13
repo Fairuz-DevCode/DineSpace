@@ -9,7 +9,7 @@
 ## Implemented Atoms by Category
 
 1. **01 · Action & Trigger Atoms**
-   - `Button` (`147`) — `Primary`, `Primary Hover`, `Secondary`, `Outline`, `Ghost`, `Destructive`, `Disabled`
+   - `Button` (`1052`) — 4×5 state matrix: `Ghost | Outline | Primary | Destructive` × `Default | Hover | Focused | Pressed | Disabled` (44px pill, bound to `border-radius/full`, `Surface/*`, `Borders/*`, focus rings, and `innerShadow` pressed states)
    - `Icon Button` (`871`) — `Variant=Primary | Outline | Ghost | Destructive` × `Shape=Rounded | Circle` (40×40px, bound to `border-radius/md` & `border-radius/full`)
    - `Link / Anchor` (`872`) — `Tone=Primary | Neutral | Muted` (with external arrow icon)
    - `Copy Button` (`873`) — `State=Idle | Copied` (4.5:1+ contrast with `success/800` on `Surface/success`)
