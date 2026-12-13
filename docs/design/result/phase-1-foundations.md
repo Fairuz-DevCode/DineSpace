@@ -22,12 +22,10 @@ Standar desain resmi **DineBook** yang telah diimplementasikan pada [dinebook.fi
 ### 1.1 Brand / Accent Colors
 | Token | Hex / Value | Usage |
 | :--- | :--- | :--- |
-| `--color-accent` | `#E0533C` | Primary CTA, active radio/checkbox/switch, selected states |
-| `--color-accent-gradient` | `linear-gradient(135deg, #E0533C 0%, #F2A33A 100%)` | Hero CTA and primary highlights |
-| `--color-accent-hover` | `#C8422C` | Hover / active state for primary CTA |
-| `--color-accent-fg` | `#FFFFFF` | High-contrast white text & icon on `#E0533C` |
-| `--color-accent-soft` | `#FDE8D7` (alt `#FAD7B4`) | Soft badge background, selected time slot chip, active tab pill (with `#8F2D1C` or `#1C1917` text) |
-| `--color-accent-subtle` | `#FBF3EB` | Subtle tinted surface highlight |
+| `--color-accent` | `#FAD7B4` | Primary CTA, selected time slot chip, selected 2D table node |
+| `--color-accent-hover` | `#F4C79A` | Hover / active state for primary CTA |
+| `--color-accent-subtle` | `#FEF3E8` | Soft tinted surface highlight (`primary/100`) |
+| `--color-accent-fg` | `#1C1917` | High-contrast text & icon on `#FAD7B4` (`stone/800`) |
 
 ### 1.2 Neutral / Surface Colors
 | Token | Light Mode | Dark Mode | Usage |
