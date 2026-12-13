@@ -34,6 +34,18 @@ Standar desain resmi **DineBook** sebagai acuan tunggal untuk FigCraft (`.figcra
 | `--color-danger` | `#DC2626` | `#FEE2E2` | Table `Occupied`, `Cancelled`, `Expired`, errors |
 | `--color-info` | `#2563EB` | `#DBEAFE` | Informational banners, H-24h policy notices |
 
+### 1.4 Full 100–800 Color Scale
+| Scale | Primary (`#fad7b4` @ 200) | Base / Neutral | Success (`#16A34A` @ 500) | Warning (`#D97706` @ 500) | Error (`#DC2626` @ 500) | Info (`#2563EB` @ 500) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **800** | `#5C3818` | `#1C1917` | `#09411E` | `#573002` | `#580F0F` | `#0F285E` |
+| **700** | `#7D4E24` | `#292524` | `#0D622C` | `#824704` | `#841717` | `#163B8D` |
+| **600** | `#A36932` | `#44403C` | `#12823B` | `#AE5F05` | `#B01E1E` | `#1E4FBC` |
+| **500** | `#C98647` | `#6B625B` | `#16A34A` | `#D97706` | `#DC2626` | `#2563EB` |
+| **400** | `#E5AC73` | `#A8A29E` | `#45B56E` | `#E19238` | `#E35151` | `#5182EF` |
+| **300** | `#F4C79A` | `#D6CFC7` | `#73C892` | `#E8AD6A` | `#EA7D7D` | `#7CA1F3` |
+| **200** | `#FAD7B4` | `#E6DFD6` | `#A2DAB7` | `#F0C99B` | `#F1A8A8` | `#A8C1F7` |
+| **100** | `#FEF3E8` | `#FAF8F5` | `#D0EDDB` | `#F7E4CD` | `#F8D4D4` | `#D3E0FB` |
+
 ---
 
 ## 2. Typography (Tipografi)
