@@ -1,48 +1,47 @@
-# Phase 4 — Components / Organisms
+# Phase 4 Plan — Organisms (`04 - Organisms`)
 
-**Target File**: `.figcraft/dinebook.figcraft`  
-**FigCraft Page**: `04 - Organisms`  
-**Standards Source**: [docs/organisms.md](../../organisms.md), [docs/molecules.md](../../molecules.md), & [docs/atoms.md](../../atoms.md)  
-**Reference**: `@base-ui/react` (`Dialog.Root` / `Dialog.Popup`, `Tabs`, `Select`)
+> **Target File**: `.figcraft/dinebook.figcraft` · Page `04 - Organisms` (Page ID `1312`)
+> **Methodology**: Complete screen-level organisms assembled from `02 - Atoms` and `03 - Molecules`, strictly matching the real Client & Admin screens on Pages 5, 6, and 7.
 
 ---
 
-## 1. Navigation & Shell Organisms
-- **Global Header / Navbar**: Brand `DineBook`, nav links (`Reserve`, `Menu`, `My Booking`), `Admin`, CTA (`Book a Table` `#fad7b4`), mobile drawer trigger.
-- **Collapsible Sidebar Navigation (Admin Dashboard)**: `240px` left sidebar (`Overview`, `Live Floor Map`, `Reservations`, `Waitlist & Shifts`, `Menu & Media`, `Analytics`) + icon-only collapse toggle + staff profile card.
-- **Mobile Navigation Drawer / Bottom Tab Bar**: Slide-in drawer for guest links & bottom tab bar for mobile Admin (`Map`, `Bookings`, `Waitlist`, `Stats`).
-- **Footer Section**: Restaurant info, hours, quick links, social links, copyright.
-
-## 2. Data Display & Dashboard Organisms
-- **Advanced Data Table (Admin Reservations)**: Search + multi-filter (`Area`, `Payment Status`), sortable columns, status badges, quick row actions (`Check-in`, `Cancel`), pagination.
-- **KPI Overview Grid**: 4-col desktop / 2-col tablet / 1-col mobile (`Occupancy Rate`, `Today's Bookings`, `Deposit & Pre-order Revenue`, `Waitlist Count`).
-- **Analytics Chart Card**: Occupancy & revenue chart with `7d | 30d | 1y` switcher & hover tooltip.
-- **Activity Feed / Audit Log Panel**: Live reservation & payment webhook events (`Hold Created`, `Midtrans Paid`, `Table Occupied`).
-- **Interactive Canvas / Spatial Board (2D SVG Floor Map)**:
-  - Area Filter Tabs (`All`, `Indoor`, `Outdoor`, `VIP`) + Status Legend (`Available`, `Selected`, `Reserved`, `Occupied`).
-  - 2D restaurant layout (`walls`, `entrance`, `bar counter`) + `2D Table Node` instances positioned via `pos_x`, `pos_y`.
-  - Mobile (`390px`): horizontal scroll/pan container + sticky bottom selected-table bar.
-
-## 3. Forms, Wizards & Checkout Organisms
-- **Multi-Step Wizard / Stepper Form (Booking Flow)**: Step 1 (`Date, Slot & Table`) → Step 2 (`Optional Menu Pre-order`) → Step 3 (`Guest Info & Special Requests`).
-- **Authentication Card**: Admin/Staff & optional Customer login card (Sanctum).
-- **Checkout & Payment Summary Card**: 15-min countdown banner, Deposit (`Rp 50,000`) vs Pre-order breakdown, Midtrans Snap trigger.
-- **Settings Section Form**: 2-column restaurant settings (deposit amount, hold duration, S3 media).
-
-## 4. Catalog, Content & Receipt Organisms
-- **Filterable Catalog / Item Grid (Menu Pre-order)**: Category filter + dietary tags + responsive menu cards + skeleton & empty states.
-- **Digital Receipt / Ticket Card**: Booking code (`DB-2026-8412`), QR code, Area + Table, Date & 2h slot, Payment status (`Paid`), `Reschedule` & `Cancel` actions (H-24h policy).
-- **Hero Banner Section**: Warm headline, subtitle, instant availability search widget (`Date`, `Party Size`, `Time Slot`, `Find a Table` `#fad7b4`).
-- **Kanban / Status Column Board (Waitlist & Table Turns)**: Columns `Waiting`, `Seated`, `Completed`.
-
-## 5. Overlays, Modals & Drawers
-- **Modal Dialog (`Dialog.Root`)**: Midtrans Snap popup, Cancel/Reschedule confirmation, Admin table CRUD.
-- **Slide-Over Drawer / Detail Sheet**: Reservation detail sheet (desktop right drawer / mobile bottom sheet) & Menu Pre-order cart drawer.
-- **Command Palette (`⌘K`)**: Quick jump across Admin sections & instant booking code lookup.
+## 1. Strategic Objectives
+1. **Prune 14 Unused Boilerplate Organisms**:
+   - Remove every generic template organism that does NOT exist in DineSpace: `Mobile Bottom Tab Bar` (duplicate of `Floating Bottom Nav`), `Footer Section`, `Activity Feed Panel`, `Advanced Data Table`, `Multi-Step Booking Wizard`, `Authentication Card`, `Settings Section Form`, `Hero Banner Section`, `Filterable Catalog Grid`, `Kanban Waitlist Board`, `Slide-Over Detail Sheet`, `Command Palette`, and 2 orphan unnamed instances.
+2. **Document All Core DineSpace Organisms (16 Active Masters)**:
+   - Add 5 essential production organisms that were previously missing from Page 4:
+     1. `Desktop Left Sidebar (240px Dark)` (`#12100E`, `#E09142` active pill, transparent idle rows).
+     2. `Pre-order Cart Split Layout (Desktop)` — Light & Dark (`2-column` items left + order summary/promo right + `+` FAB, matching `M4` & `A7` on Laptop).
+     3. `Menu Item Editor (2-Column Form)` — Left Photo Card + Right Basic Info & Details Cards + right-aligned `Save Changes` CTA, matching `A14` & `A15` on Tablet (`688px`) & Laptop (`1072px`).
+     4. `QR Check-in Scanner Card` (`A12` dark viewfinder with `#E09142` reticle + manual `DB-2026-8412` fallback input).
+     5. `Compact Calendar Date Picker Overlay` — Light & Dark (replacing oversized full-screen date sheets across `M5`, `M16–M16d`, `A8–A8c`).
+3. **Strict Light/Dark Spatial Separation**:
+   - **Left Zone (`x=60..1400`)**: 100% pure Light Mode organisms across 5 non-overlapping sections (`64px` clearance below every section header).
+   - **Right Zone (`x=1760+`)**: 100% pure Warm Espresso Dark Mode organisms (`Desktop Left Sidebar 240px Dark`, `QR Check-in Scanner Card`, `Pre-order Cart Split Dark`, `Compact Calendar Overlay Dark`).
 
 ---
 
-## FigCraft Execution Checklist
-1. Assemble organisms strictly from Atom & Molecule instances (`02 - Atoms`, `03 - Molecules`).
-2. Enforce `overscroll-behavior: contain` on scrollable drawers/modals and `>= 44px` tap targets on mobile.
-3. Run `design.audit` and capture `screenshot`.
+## 2. Planned Organism Architecture & Screen Mapping
+
+| Section | Organism | Target Viewports | Primary Screens Served |
+| :--- | :--- | :--- | :--- |
+| **01 · Chrome** | `Desktop Left Sidebar (240px Light & Dark)` | Laptop (`1440px`) | All 258 Laptop Client & Admin screens |
+| **01 · Chrome** | `Floating Bottom Nav` | Mobile (`358×58`), Tablet (`480×58`) | Client (`M1`, `M14`, `M18`) & Admin (`A1`, `A2`, `A12`, `A13`, `A16`) |
+| **02 · Discovery** | `Hero Branch Auto-Carousel` | Mobile / Tablet / Laptop | `M1`, `M1d–M1f` (Senopati, Kemang, PIK2) |
+| **02 · Discovery** | `Interactive 2D Floor Map` | Mobile / Tablet / Laptop (`880px` focal) | `M5–M5d`, `M16–M16d`, `A8–A8c` |
+| **02 · Discovery** | `Pre-order Cart Split Layout` (Light & Dark) | Laptop (`1072px` split) | `M4`, `A7` (and `S4`, `AS5` skeletons) |
+| **03 · Checkout** | `Checkout & Payment Summary Card` | Mobile / Tablet / Laptop (`880px` focal) | `M6`, `M10–M11c`, `A9–A10c` |
+| **03 · Checkout** | `Digital Receipt / Ticket Card` | Mobile / Tablet / Laptop (`880px` focal) | `M12`, `M13`, `M15`, `M17`, `A11` |
+| **04 · Admin** | `KPI Overview Grid` | Mobile / Tablet / Laptop (`1072px` 2×2) | `A1 — Dashboard` (and `AS1`) |
+| **04 · Admin** | `Analytics Chart Card` | Mobile / Tablet / Laptop | `A1 — Dashboard` (Daily Revenue Mon–Sun) |
+| **04 · Admin** | `Menu Item Editor (2-Column Form)` | Tablet (`688px`) & Laptop (`1072px`) | `A14`, `A15` (and `AS8` skeleton) |
+| **04 · Admin** | `QR Check-in Scanner Card` | Mobile / Tablet / Laptop | `A12 — QR Ticket Scanner` |
+| **05 · Overlays** | `Modal Dialog` | Mobile / Tablet / Laptop | Midtrans Snap, `M15b`, `M18b2`, `A14b`, `A16b` |
+| **05 · Overlays** | `Compact Calendar Date Picker Overlay` (Light & Dark) | Mobile / Tablet / Laptop | `M5f`, `M16–M16d`, `A8–A8c`, `Admin Overlay — Date` |
+
+---
+
+## 3. Verification Criteria
+- [x] 14 unused boilerplate organisms permanently deleted.
+- [x] Zero bounding-box overlaps across all 27 top-level nodes on Page 4 (including `26px` purple component title labels).
+- [x] All Dark Mode organisms isolated on the right (`x=1760+`) with transparent (`fill: none`) wrapper frames.

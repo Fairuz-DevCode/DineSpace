@@ -1,44 +1,73 @@
-# Phase 5 — Pages: Mobile First (`390px`)
+# Phase 5 Plan — Mobile Screens (`05 - Mobile (390px)`)
 
-**Target File**: `.figcraft/dinebook.figcraft`  
-**FigCraft Page**: `05 - Mobile (390px)`  
-**Viewport**: `390 x 844` (iPhone 14/15 base width)  
-**UI Language**: Full English UI
-
----
-
-## A. Client Scope (`M0 – M12`)
-
-### 1. Happy Path — Booking & Menu Flow (`M0 – M7`)
-- **M0 — Splash & Loading Screen**: `DineBook` logo mark & wordmark + `Spinner` + `"Preparing your table experience..."`.
-- **M1 — Landing & Hero**: Clean mobile navbar (`DineBook` logo mark + `44×44` search icon + `44×44` hamburger button), full-bleed `390×200` restaurant hero photo, headline & `Find a Table` search CTA, and 2-column **Signature Menu** photo grid (*Truffle Wagyu Don*, *Crispy Salmon Mentai*).
-- **M2 — Full Menu Catalog**: Search bar, filter chips, menu pre-order cards with real photos (*Truffle Wagyu Don* & *Crispy Salmon Mentai*), and sticky `Book a Table` CTA.
-- **M3 — Menu Item Detail (Product Detail)**: Full-width dish photo, status badge, dish title, IDR price, full ingredient description, allergen & Halal notice, kitchen notes `Textarea`, `Number Stepper`, and sticky `"Add · Rp ..."` bar.
-- **M4 — Pre-order Cart**: Daftar item menu yang sudah ditambahkan (*Truffle Wagyu Don*, *Crispy Salmon Mentai*) lengkap dengan `- qty +` `Number Stepper`, `Pre-order Subtotal`, dan tombol sticky `"Select Table & Time"`.
-- **M5 — Interactive Floor Map & Time Slot**: Area filter tabs (`All`, `Indoor`, `Outdoor`, `VIP`), 30-min interval time slots, dan architectural 2D floor map (`Bar & Open Kitchen` + bar stools, `Outdoor Patio`, `VIP Lounge`, `Main Entrance`, top-down `2D Table Node` furniture with chairs) dalam satu layar terpadu tanpa dropdown area terpisah, plus sticky bottom bar (`Table T2 · Indoor`, `"Continue"`).
-- **M6 — Payment Checkout (Midtrans Snap)**: 15-min `Countdown Banner`, `Selection Option Card` (`Table Deposit Only` vs `Pre-order Menu`), `Promo Code Input`, `Key-Value Summary Row`, and `"Confirm & Pay"` CTA.
-- **M7 — Customer Lookup & Digital E-Receipt**: Booking lookup search (`DB-2026-8412`), `Digital Receipt / Ticket Card`, and H-24h reschedule/cancel policy banner.
-
-### 2. Self-Service & Navigation (`M8 – M9`)
-- **M8 — Reschedule Date, Time & Table**: H-24h policy notice, 30-min time slot picker, replacement table selector, and `Confirm Reschedule`.
-- **M9 — Mobile Navigation Drawer**: Slide-in menu from hamburger button (`Book a Table`, `Explore Menu`, `Find My Booking`, `Restaurant Info`, `Staff Portal`).
-
-### 3. Error & Edge States (`M10 – M12`)
-- **M10 — Payment Expired / Timeout State**: Shown when the 15-min hold expires; explains auto-release and provides `Choose Another Table`.
-- **M11 — Empty & Unavailable Slot State**: Shown when all tables for the chosen slot are full; suggests nearest available slots and `Join Waitlist`.
-- **M12 — Offline / API Error Fallback**: Connection lost notice with `Try Again` action.
+> **Target File**: `.figcraft/dinebook.figcraft` · Page `05 - Mobile (390px)` (Page ID `1866`)
+> **Base Viewport**: `390 × 844` (standard mobile; variable height for scrollable flows & compact overlays)
+> **Theme Parity**: Full **Light Mode (Left)** + **Warm Espresso Dark Mode (Right)**
+> **Prototype Architecture**: Strict Client ↔ Admin flow isolation (**1,128 live prototype interactions** on Page 5)
 
 ---
 
-## B. Admin Scope (`A1 – A3`)
-
-- **A1 — Admin Mobile Dashboard**: Compact admin header, KPI summary card, daily reservation list (`User Profile Row`), and `Mobile Bottom Tab Bar` (`Map`, `Bookings`, `Waitlist`, `Stats`).
-- **A2 — Admin Booking Detail Bottom Sheet**: Slide-up sheet showing guest profile, deposit breakdown, Midtrans payment timeline, and quick actions (`Check-in Guest`, `Mark No-Show`).
-- **A3 — Admin Menu & Table Management Sheet**: AWS S3 photo upload dropzone, dish/stock toggle, table status switcher, and `Save Changes`.
+## 1. Strategic Objectives & Domain Rules
+1. **End-to-End Client Booking & Pre-order Flow (`M0–M18f`)**:
+   - Cover 100% of the guest journey: Splash (`M0`) → Branch Discovery & Quick Reserve (`M1–M1f`) → Full Menu Catalog & Category Filters (`M2–M2f`) → Menu Item Details (`M3–M3f`) → Pre-order Cart, Voucher Selection & Dietary Notes (`M4–M4c`) → Interactive 2D Floor Map (`Indoor`, `Outdoor`, `VIP`) & Compact Date Picker (`M5–M5f`) → Table Deposit Rule (`M6`, `Rp 50.000` waived if pre-ordering) → Customer Auth & 6-Digit OTP (`M7–M9`) → Midtrans Snap Payment Selection & Active Pay (`VA`, `QRIS`, `PayLater` — `M10–M11c`) → Confirmed E-Ticket & Lookup (`M12–M13`) → Booking History, Detail, Cancel/Refund & Reschedule (`M14–M17`) → Account, Profile, Vouchers, Dietary Preferences, Branches & Refund Policy (`M18–M18f`).
+2. **End-to-End Admin / Staff Mobile Operations (`A0–A18`)**:
+   - Cover 100% of restaurant operations: Staff Login (`A0`) → Dark Espresso Revenue & Occupancy Dashboard (`A1`) → Filterable Bookings (`A2–A2f`) → Booking Detail & Check-in (`A3–A4`) → Walk-in Booking & Pre-order Flow (`A5–A11`) → QR E-Ticket Scanner (`A12`) → Live Menu & Stock Manager + Edit/Add Dish (`A13–A15`) → Staff Profile (`A16–A16b`) → Voucher & Promo Control + Editor (`A17–A18`).
+3. **Complete Resilience & Edge-State Coverage**:
+   - **Client Errors & Empty States (`E1–E7`, `M14e`)**: Payment Expired (15m hold released), Payment Failed, Fully Booked, Empty Menu Search, Empty Cart, Booking Code Not Found, Offline/API Error, Empty History.
+   - **Admin Errors & Empty States (`AE1–AE5`)**: Invalid/Used QR Ticket, Empty Bookings, Walk-in Payment Failed, Server Error, Session Expired.
+   - **Skeleton Loaders (`S1–S6` Client, `AS1–AS8` Admin)**: Shimmer frames structurally mirroring every core list, grid, cart, voucher, detail, and editor screen.
+   - **Interactive Dropdown & Calendar Overlays**: Client overlays (`Date`, `Month`, `Time Slot`, `Week`, `Area`, `Indoor Table`, `Select Date`) + Admin overlays (`Applies To`, `Date`, `Discount Type`, `Table`, `Target Guest`, `Time Slot`, `Valid Until`).
 
 ---
 
-## FigCraft Execution Checklist
-1. Separate **Client Scope (`M0–M12`)** and **Admin Scope (`A1–A3`)** cleanly on `05 - Mobile (390px)` with generous header spacing.
-2. Ensure all interactive tap targets (buttons, time slots, 2D table nodes, hamburger) meet `>= 44px` minimum touch size where applicable and fit `390px` with zero horizontal clipping.
-3. Run `design.audit` on `05 - Mobile (390px)` (`0 high` findings) and capture `screenshot`.
+## 2. Mobile UX, Ergonomics & Visual Specifications (`390px`)
+- **Margins & Content Grid**: `16px` horizontal margin (`358px` content width), `12px` gutter, `16px` top safe padding.
+- **Navigation Chrome**:
+  - **Client Tab Screens (`M1`, `M14`, `M18`)**: Floating Bottom Nav (`358 × 58px` pill, `shadow-md`, `#FFFFFF` Light / `#262220` Dark) with 3 tabs (`Home`, `Bookings`, `Profile`).
+  - **Admin Tab Screens (`A1`, `A2`, `A12`, `A13`, `A16`)**: Floating Bottom Nav (`358 × 58px` pill) with 5 tabs (`Dashboard`, `Bookings`, `QR Scan`, `Menu`, `Profile`).
+  - **Sub-Screens**: Full-width header with `38×38` Back Arrow circle + bold `18px` Page Title (`Top Navigation Bar / Mobile`).
+- **Sticky Bottom Action Bar Rules**:
+  - Horizontal `spaceBetween` bar (`padding: 14px 16px`, top `1px` border): Left stacked summary (`Total · Rp 586.500` or `Table T2 · Indoor / 4 Seats · 19:00–21:00`), Right Warm Amber pill CTA (`#C87A2B` Light / `#E09142` Dark).
+  - **Reschedule Consistency (`M16`, `M16b`, `M16c`, `M16d`)**: All 4 reschedule floor-map screens MUST include `M2 Selected Info` on the left and a unified `"Reschedule"` (`136 × 44px`) CTA button on the right (never `"Continue"` or `"Confirm Reschedule"`).
+  - **Date Picker Ergonomics**: Remove redundant top-right Date pill button on floor map headers; clicking the inline `Date` dropdown opens the compact Calendar Date Picker overlay (`Select Date`).
+- **Floating Action Button (`48 × 48px`)**:
+  - Placed bottom-right above navigation chrome on `M4`, `A2`, `A13`, `A17` (`#C87A2B` Light / `#E09142` Dark).
+- **Keyboard Clearance**:
+  - Auth (`M7–M9`, `A0`) and note/input screens position primary actions cleanly above on-screen keyboard zones so buttons are never cramped or buried.
+
+---
+
+## 3. Planned Prototype User Journeys (Client vs Admin Isolation)
+
+```mermaid
+flowchart LR
+  M0["M0 Splash"] --> M1["M1 Landing & Hero"]
+  M1 --> M2["M2 Full Menu"] --> M3["M3 Dish Detail"] --> M4["M4 Pre-order Cart"]
+  M4 --> M4b["M4b Vouchers"]
+  M4 --> M5["M5 Floor Map (Indoor/Outdoor/VIP)"]
+  M1 --> M5
+  M5 --> M6["M6 Deposit (if Table-Only)"] --> M7["M7 Login / M8 OTP"]
+  M5 --> M10["M10 Midtrans Select (VA/QRIS/PayLater)"]
+  M7 --> M10 --> M11["M11 Active Payment"] --> M12["M12 Confirmed E-Ticket"]
+  M14["M14 History"] --> M15["M15 Detail"] --> M16["M16 Reschedule"] --> M17["M17 Rescheduled"]
+  M15 --> M15b["M15b Cancel & Refund"]
+```
+
+```mermaid
+flowchart LR
+  A0["A0 Staff Login"] --> A1["A1 Dashboard"]
+  A1 --> A2["A2 Bookings (6 Filters)"] --> A3["A3 Detail (Upcoming)"] --> A4["A4 Detail (Seated)"]
+  A2 --> A5["A5 Walk-in Type"] --> A6["A6 Walk-in Menu"] --> A7["A7 Walk-in Cart"] --> A8["A8 Walk-in Floor Map"]
+  A8 --> A9["A9 Midtrans Select"] --> A10["A10 Active Pay"] --> A11["A11 Confirmed"]
+  A1 --> A12["A12 QR Ticket Scanner"]
+  A1 --> A13["A13 Menu & Stock"] --> A14["A14 Edit Dish / A15 Add Dish"]
+  A1 --> A16["A16 Staff Profile"] --> A17["A17 Voucher Control"] --> A18["A18 Edit Voucher"]
+```
+
+---
+
+## 4. Verification Criteria
+- [x] Every Client & Admin screen mirrored cleanly into Light (left) and Warm Espresso Dark (right).
+- [x] Zero cross-links leaking between Client (`M*`) and Admin (`A*`) prototype graphs.
+- [x] All `M16–M16d` sticky bars unified with `M2 Selected Info` + `"Reschedule"` CTA.
+- [x] All `AS6` Admin Voucher Skeletons match Admin `A17` (no Client promo code input).

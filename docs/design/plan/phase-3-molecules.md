@@ -1,53 +1,63 @@
-# Phase 3 — Molecules
+# Phase 3 Plan — Molecules (`03 - Molecules`)
 
-**Target File**: `.figcraft/dinebook.figcraft`  
-**FigCraft Page**: `03 - Molecules`  
-**Standards Source**: [docs/molecules.md](../../molecules.md) & [docs/atoms.md](../../atoms.md)  
-**Reference**: `@base-ui/react` (`Tabs.Root` / `Tabs.List` / `Tabs.Tab`, `Select`, `Dialog.Trigger`)
+> **Target File**: `.figcraft/dinebook.figcraft` · Page `03 - Molecules` (Page ID `1053`)
+> **Methodology**: Strict Atomic Design — every Molecule composes `02 - Atoms` into a domain-specific functional unit actually used on Pages 5, 6, and 7.
 
 ---
 
-## 1. Form & Input Molecules
-- **Form Field Group**: `Label` + `Input Field` / `Select` / `Textarea` + `Helper` / `Error` vertikal (Guest Booking Form: Name, Email, Dietary Notes, Special Requests).
-- **Search Bar with Submit / Filter**: `Search Input` + filter trigger button (Admin Reservations & Menu catalog).
-- **Phone Number Input Group**: Country code selector (`+62`) + WhatsApp number input + format helper.
-- **Promo / Voucher Code Input**: Input kode + `Apply` button + status indicator (opsional saat checkout).
-- **File / Image Upload Dropzone**: Dashed dropzone + upload icon + format hint + `Choose File` (Admin S3 upload untuk foto menu, ambiance area, dan floor plan).
-- **Password Strength Field**: Password input + strength progress bar + character rules (Admin/Customer auth).
-
-## 2. Navigation & Filtering Molecules
-- **Top Navigation Bar**:
-  - Mobile (`390px`): `DineBook` logo mark + `44×44` hamburger menu trigger.
-  - Desktop (`1440px`): Logo, links (`Reserve`, `Menu`, `My Booking`), `Admin`, Primary CTA (`Book a Table` `#fad7b4`).
-- **Breadcrumb Trail**: `Home > Reservations > DB-2026-8412`.
-- **Pagination Controls**: *"Showing 1–10 of 120"* + page number items + `Prev` / `Next`.
-- **Filter Chip Bar**: Horizontal scrollable chips (`Indoor`, `Outdoor`, `VIP`, `Paid`, `Pending`) + `Reset`.
-- **Segmented Tab Switcher**: `Tabs.Root` + `Tabs.List` + `Tabs.Tab` untuk Area Filter (`All`, `Indoor`, `Outdoor`, `VIP`) dalam pill bar putih bersih (`Surface/default` + `Borders/default`) dengan active pill `#fad7b4`.
-
-## 3. Cards & Data Display Molecules
-- **KPI / Stat Summary Card**: Occupancy rate (`78%`), Daily bookings (`42`), Revenue (`Rp 4.2M`) + trend badge.
-- **Media / Product Item Card (Menu Pre-order Card)**: `1:1` thumbnail, dietary badge, dish title, short description, IDR price, and `- / qty / +` stepper.
-- **User Profile Chip / Row**: Avatar + Guest/Staff name + email/role + `Status Badge`.
-- **Key-Value Summary Row**: Deposit (`Rp 50,000`) / Pre-order subtotal / Area & Table row untuk checkout & e-receipt.
-- **Timeline / Activity Item**: Reservation status history (`Hold Created` → `Payment Pending` → `Paid`).
-- **Rating Summary Block**: Rating stars + average score + review count.
-
-## 4. Feedback, Alert & Overlay Molecules
-- **Alert / Inline Banner**: H-24h free reschedule/cancel policy notice (`info`).
-- **Toast Notification**: Floating notification (`Reservation confirmed`, `Table status updated`).
-- **Empty State Block**: No tables available for selected slot + `Join Waitlist` CTA.
-- **Confirmation Prompt Box**: Cancel reservation confirmation (`Keep Booking` vs `Confirm Cancel`).
-- **Countdown Banner**: Clock icon + *"Table held for payment"* + `14:59` countdown pill.
-- **Skeleton List Row & Skeleton Card**: Composed from `Skeleton Placeholder` (`Avatar` / `CardBlock` + staggered `TextLine`s) untuk loading state daftar reservasi dan kartu menu.
-
-## 5. Interactive Selection Molecules
-- **Selection Option Card**: Payment mode (`Table Deposit Rp 50,000` vs `Pre-order Menu`).
-- **Time / Slot Picker Grid**: Responsive grid of 30-min `Time Slot Chip`s (`3-col` mobile, `4–6 col` tablet/desktop) + availability legend.
-- **Quantity & Price Line Item**: Pre-ordered dish name + unit price + stepper + subtotal row.
+## 1. Strategic Objectives
+1. **Zero Orphaned Instances Guarantee (216 Live Instances Protected)**:
+   - Protect all **5 live-instance Molecule masters** driving Pages 5, 6, and 7:
+     1. `Top Navigation Bar / Mobile` (`1105`) — **102 instances**
+     2. `Segmented Tab Switcher` (`1109`) — **48 instances**
+     3. `Visual Category Bar` (`5977`) — **24 instances**
+     4. `Search Bar Pill` (`5995`) — **24 instances**
+     5. `Alert Inline Banner` (`1229`) — **18 instances**
+2. **Prune Dead Boilerplate (9 Molecules Removed)**:
+   - Remove molecules with **0 usage** in DineSpace: `Password Strength Field`, `Top Navigation Bar / Desktop`, `Breadcrumb Trail`, `Pagination Controls`, `Timeline Activity Item`, `Rating Summary Block`, `Toast Notification`, `Confirmation Prompt Box`, `Time Slot Picker Grid`.
+3. **Add 4 Production DineSpace Molecules**:
+   - `Sticky Bottom Summary Bar` (`440 × 72px`) — unified bottom checkout/selection bar used across Menu (`M2`, `A6`), Cart (`M4`, `A7`), Floor Map (`M5`, `A8`), and Reschedule (`M16–M16d`).
+   - `Booking List Card` (`336 × 108px`) — 3-row booking card used in 1-col Mobile and 2-col Tablet/Laptop grids (`M14`, `A2`).
+   - `Voucher Card (Client & Admin)` (`360 × 88px`) — left `64×64` Warm Amber discount badge (`15% OFF`), promo code & rules, right radio (Client `M4b`/`M18c`) or toggle switch (Admin `A17`).
+   - `Menu Stock Toggle Row` (`336 × 76px`) — dish `48×48` thumbnail, title, price/status, and live green stock switch (`A13`).
+4. **Layout Hygiene & Light/Dark Separation**:
+   - Eliminate all legacy component collisions (`Visual Category Bar` & `Search Bar Pill` previously stacked on top of Section 04).
+   - Enforce `60px` clearance under every section header (`01`–`05`) and `68px` row spacing on the **left** (`x=60..1518` Light Mode), with **Warm Espresso Dark Mode Molecules** cleanly separated on the **right** (`x=1720`).
 
 ---
 
-## FigCraft Execution Checklist
-1. Compose molecules strictly using `instance.create` from `02 - Atoms` with auto-layout (`gap`, `padding`, `sizingH/sizingV`).
-2. Convert key molecules into reusable components (`component.create`) for Phase 4–6.
-3. Verify spacing, concentric radii (`/better-ui`), `design.audit`, and `screenshot`.
+## 2. Planned Molecular Composition Map
+
+| Section | Molecule | Composed From (`02 - Atoms`) | Responsive Behavior (Mobile → Tablet → Laptop) |
+| :--- | :--- | :--- | :--- |
+| **01 · Forms** | `Form Field Group` | Label + `Select Trigger` / `Input Field` + Helper | Full width (`358px` / `428px` / `708px`) |
+| **01 · Forms** | `Search Bar with Filter` | `Search Input` + `Icon Button` | `358px` Mobile → `688px` Tablet → `1072px` Laptop |
+| **01 · Forms** | `Phone Number Input Group` | Label + `+62` Prefix + `Input Field` + Helper | Full width inside Auth / Profile / Walk-in forms |
+| **01 · Forms** | `Search Bar Pill` (**LIVE 24**) | Search Icon + Pill Container + Placeholder | `358px` Mobile → `688px` Tablet → `1072px` Laptop |
+| **01 · Forms** | `Promo Code Input` | Label + `Input Field` + `Button` (`Apply`) + Helper | Full width on `M4b`, `M18c`, `A7b` |
+| **01 · Forms** | `File Upload Dropzone` | Icon Box + Title + Hint + `Button` (`Choose File`) | Stacked Mobile → Left Photo Card (`240px` Tablet / `340px` Laptop) |
+| **02 · Nav/Tabs** | `Top Navigation Bar / Mobile` (**LIVE 102**) | `Icon Button` (Back `38×38`) + Page Title | Full-width header with consistent L/R margins (`16/40/64px`) |
+| **02 · Nav/Tabs** | `Segmented Tab Switcher` (**LIVE 48**) | 3–4× `Tab Trigger` inside pill track | `Indoor / Outdoor / VIP` (`M5`, `M16`, `A8`) |
+| **02 · Nav/Tabs** | `Filter Chip Bar` | 5–6× `Filter Chip` + optional Reset | Horizontal scroll Mobile → inline row Tablet/Laptop |
+| **02 · Nav/Tabs** | `Visual Category Bar` (**LIVE 24**) | 5× circular `54×54` dish photos + labels | `Wagyu · Seafood · Dessert · Drinks · Snack` (`M1`) |
+| **02 · Nav/Tabs** | `Sticky Bottom Summary Bar` | Stacked `Price / Currency` or Table Info + `Button` | Horizontal `spaceBetween` across Mobile, Tablet, Laptop |
+| **03 · Cards** | `KPI Summary Card` | Label + Hero Metric + `Status Badge` | 2-col Mobile/Tablet → 2×2 Desktop (`A1`) |
+| **03 · Cards** | `Menu Pre-order Card` | `Image Aspect Frame` (`1:1`) + Title/Desc + `Price` + `Number Stepper`/`+` | 1-col Mobile → 2-col Tablet → 3-col Laptop (`M2`, `A6`) |
+| **03 · Cards** | `User Profile Row` | `Avatar` + Name/Email + `Status Badge` / Chevron | Full width inside Profile cards (`M18`, `A16`) |
+| **03 · Cards** | `Key-Value Summary Row` | Left label (`12–13px`) + Right value (`14px Bold`) | Used inside Order Summary, Payment, Deposit, Booking Detail |
+| **03 · Cards** | `Booking List Card` | Guest Name + Status Dot + Schedule Meta + Code + `Price` | 1-col Mobile → 2-col Tablet & Laptop (`M14`, `A2`) |
+| **03 · Cards** | `Voucher Card (Client & Admin)` | `64×64` Discount Badge + Code/Terms + `Radio` / `Switch` | 1-col Mobile → 2-col Tablet & Laptop (`M4b`, `M18c`, `A17`) |
+| **03 · Cards** | `Menu Stock Toggle Row` | `48×48` Thumb + Name/Price/Status + `Switch` | 1-col Mobile → 2-col Tablet & Laptop (`A13`) |
+| **04 · Feedback** | `Alert Inline Banner` (**LIVE 18**) | Info Icon + Policy Copy (`H-24h reschedule/cancel`) | Full width inside `M16–M16d` (`880px` focal on Laptop) |
+| **04 · Feedback** | `Countdown Banner` | Clock Icon + Hold Copy + `14:59` Timer Pill | Full width inside `M10–M11c`, `A9–A10c` |
+| **04 · Feedback** | `Empty State Block` | Icon (`56×56` Laptop) + Title (`24px`) + Desc (`15px`) + `Button` (`240×48`) | Centered with `paddingBottom: 72px` optical lift on Laptop |
+| **04 · Feedback** | `Skeleton List Row` & `Skeleton Card` | `Skeleton Placeholder` (Avatar/Rect + TextLines) | Mirrors exact grid columns per breakpoint (`S1–S6`, `AS1–AS8`) |
+| **05 · Selection** | `Selection Option Card` (Selected/Unselected) | `Radio Button` + `Price / Currency` | Payment methods (`M10`, `A9`) & Booking Type (`A5`) |
+| **05 · Selection** | `Quantity & Price Line Item` | Dish Title/Unit Price + `Number Stepper` + Line Subtotal | Cart items (`M4`, `A7`) |
+
+---
+
+## 3. Verification Criteria
+- [x] 9 unused boilerplate molecules deleted; all 216 live instances in Pages 5–7 remain valid (`0 orphaned`).
+- [x] Zero bounding-box overlaps across all 36 top-level nodes on Page 3.
+- [x] Pure Light Mode on left (`x=60..1518`) and Warm Espresso Dark Mode board on right (`x=1720`) with transparent wrapper frames.
