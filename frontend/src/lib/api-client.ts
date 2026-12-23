@@ -2,7 +2,7 @@ export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
 
 export async function apiRequest<T>(
   path: string,
-  options?: RequestInit & { mock?: () => T | Promise<T> }
+  options?: RequestInit & { mock?: () => T | Promise<T> },
 ): Promise<T> {
   if (USE_MOCK && options?.mock) {
     return options.mock()

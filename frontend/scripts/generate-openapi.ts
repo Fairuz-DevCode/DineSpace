@@ -67,7 +67,7 @@ const document = generator.generateDocument({
 
 const outputPath = path.resolve(
   import.meta.dirname,
-  '../../shared/openapi.json'
+  '../../shared/openapi.json',
 )
 fs.mkdirSync(path.dirname(outputPath), { recursive: true })
 fs.writeFileSync(outputPath, JSON.stringify(document, null, 2) + '\n')
