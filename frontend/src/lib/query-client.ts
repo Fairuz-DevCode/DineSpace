@@ -35,14 +35,21 @@ let registeredAdminRedirect: ((url: string) => void) | null = null
 let registeredNetworkErrorListener:
   ((error: Error & HttpLikeError) => void) | null = null
 
-export function registerAdminSessionHandler(handlers: {
-  clearSession?: () => void
-  redirect?: (url: string) => void
-}) {
-  if (handlers.clearSession) {
+export function registerAdminSessionHandler(
+  handlers: {
+    clearSession?: (() => void) | null
+    redirect?: ((url: string) => void) | null
+  } | null,
+) {
+  if (handlers === null) {
+    registeredAdminSessionClearer = null
+    registeredAdminRedirect = null
+    return
+  }
+  if (handlers.clearSession !== undefined) {
     registeredAdminSessionClearer = handlers.clearSession
   }
-  if (handlers.redirect) {
+  if (handlers.redirect !== undefined) {
     registeredAdminRedirect = handlers.redirect
   }
 }
@@ -128,7 +135,7 @@ export function shouldRetryQuery(
   }
 
   const status = getErrorHttpStatus(error)
-  if (status !== undefined) {
+  if (status !== undefined && status > 0) {
     if (NON_RETRYABLE_STATUS_CODES.has(status)) {
       return false
     }
@@ -186,14 +193,17 @@ function defaultClearAdminSession() {
 }
 
 function defaultRedirectToAdminLogin() {
+  if (
+    typeof window !== 'undefined' &&
+    window.location?.pathname === '/admin/login'
+  ) {
+    return
+  }
   if (registeredAdminRedirect) {
     registeredAdminRedirect(ADMIN_LOGIN_EXPIRED_URL)
     return
   }
   if (typeof window === 'undefined' || !window.location) {
-    return
-  }
-  if (window.location.pathname === '/admin/login') {
     return
   }
   try {

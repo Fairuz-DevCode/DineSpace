@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
 
 export interface UseCountdownOptions {
   urgentThresholdSeconds?: number
@@ -58,7 +58,6 @@ export function useCountdown(
   } = options
 
   const expiresAtMs = parseExpiresAtMs(expiresAtIso)
-  const [nowMs, setNowMs] = useState<number>(() => Date.now())
 
   const onExpireRef = useRef(onExpire)
   const expiredForTargetRef = useRef<number | null>(null)
@@ -67,36 +66,51 @@ export function useCountdown(
     onExpireRef.current = onExpire
   }, [onExpire])
 
-  const remainingSeconds = computeRemainingSeconds(expiresAtMs, nowMs)
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      if (
+        typeof window === 'undefined' ||
+        expiresAtMs === null ||
+        computeRemainingSeconds(expiresAtMs, Date.now()) <= 0
+      ) {
+        return () => {}
+      }
+
+      const intervalId = window.setInterval(() => {
+        onStoreChange()
+        if (computeRemainingSeconds(expiresAtMs, Date.now()) <= 0) {
+          window.clearInterval(intervalId)
+        }
+      }, 1000)
+
+      return () => {
+        window.clearInterval(intervalId)
+      }
+    },
+    [expiresAtMs],
+  )
+
+  const getSnapshot = useCallback(
+    () => computeRemainingSeconds(expiresAtMs, Date.now()),
+    [expiresAtMs],
+  )
+
+  const remainingSeconds = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getSnapshot,
+  )
   const isExpired = remainingSeconds <= 0
 
   useEffect(() => {
     if (expiresAtMs === null) {
+      expiredForTargetRef.current = null
       return
     }
 
-    if (isExpired) {
-      if (expiredForTargetRef.current !== expiresAtMs) {
-        expiredForTargetRef.current = expiresAtMs
-        onExpireRef.current?.()
-      }
-      return
-    }
-
-    const intervalId = window.setInterval(() => {
-      const current = Date.now()
-      setNowMs(current)
-      if (computeRemainingSeconds(expiresAtMs, current) <= 0) {
-        window.clearInterval(intervalId)
-        if (expiredForTargetRef.current !== expiresAtMs) {
-          expiredForTargetRef.current = expiresAtMs
-          onExpireRef.current?.()
-        }
-      }
-    }, 1000)
-
-    return () => {
-      window.clearInterval(intervalId)
+    if (isExpired && expiredForTargetRef.current !== expiresAtMs) {
+      expiredForTargetRef.current = expiresAtMs
+      onExpireRef.current?.()
     }
   }, [expiresAtMs, isExpired])
 

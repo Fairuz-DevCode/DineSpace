@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-query'
 import { createElement, type ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ApiClientError } from '@/lib/api-client'
 import {
   ADMIN_AUTH_STORAGE_KEYS,
   ADMIN_LOGIN_EXPIRED_URL,
@@ -41,6 +42,19 @@ describe('query-client retry policy', () => {
     expect(shouldRetryQuery(2, networkFailure)).toBe(false)
   })
 
+  it('retries ApiClientError network failures with httpStatus 0 up to 2 times then stops', () => {
+    const apiNetworkError = new ApiClientError({
+      message: 'Failed to fetch',
+      httpStatus: 0,
+      errorCode: 'NETWORK_ERROR',
+      isNetworkError: true,
+    })
+
+    expect(shouldRetryQuery(0, apiNetworkError)).toBe(true)
+    expect(shouldRetryQuery(1, apiNetworkError)).toBe(true)
+    expect(shouldRetryQuery(2, apiNetworkError)).toBe(false)
+  })
+
   it('configures default staleTime (30s) and gcTime (5m)', () => {
     const client = createQueryClient()
     const defaults = client.getDefaultOptions()
@@ -53,11 +67,14 @@ describe('query-client retry policy', () => {
 describe('query-client global error handling', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    registerAdminSessionHandler(null)
+    window.history.pushState({}, '', '/')
     window.localStorage.clear()
     window.sessionStorage.clear()
   })
 
   it('clears admin session and redirects to /admin/login?reason=expired on admin 401', () => {
+    window.history.pushState({}, '', '/admin/bookings')
     window.localStorage.setItem(ADMIN_AUTH_STORAGE_KEYS[0], 'secret-token')
     const clearSession = vi.fn()
     const redirect = vi.fn()
@@ -71,6 +88,39 @@ describe('query-client global error handling', () => {
     expect(clearSession).toHaveBeenCalledTimes(1)
     expect(redirect).toHaveBeenCalledWith(ADMIN_LOGIN_EXPIRED_URL)
     expect(window.localStorage.getItem(ADMIN_AUTH_STORAGE_KEYS[0])).toBeNull()
+  })
+
+  it('does not invoke registered redirect when already on /admin/login', () => {
+    window.history.pushState({}, '', '/admin/login')
+    window.localStorage.setItem(ADMIN_AUTH_STORAGE_KEYS[0], 'secret-token')
+    const clearSession = vi.fn()
+    const redirect = vi.fn()
+    registerAdminSessionHandler({ clearSession, redirect })
+
+    handleGlobalQueryError(
+      { httpStatus: 401, portal: 'admin' },
+      { isOnline: () => true },
+    )
+
+    expect(clearSession).toHaveBeenCalledTimes(1)
+    expect(redirect).not.toHaveBeenCalled()
+    expect(window.localStorage.getItem(ADMIN_AUTH_STORAGE_KEYS[0])).toBeNull()
+  })
+
+  it('resets registered admin session handlers when passed null', () => {
+    window.history.pushState({}, '', '/admin/bookings')
+    const clearSession = vi.fn()
+    const redirect = vi.fn()
+    registerAdminSessionHandler({ clearSession, redirect })
+    registerAdminSessionHandler(null)
+
+    handleGlobalQueryError(
+      { httpStatus: 401, portal: 'admin' },
+      { isOnline: () => true },
+    )
+
+    expect(clearSession).not.toHaveBeenCalled()
+    expect(redirect).not.toHaveBeenCalled()
   })
 
   it('does not trigger admin redirect on client portal 401', () => {
