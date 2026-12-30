@@ -1,8 +1,8 @@
-# 001 — [QA-001] QA Feature Flag Level 1 & Endpoint `GET /api/v1/config`
+# 001 — [TEST-001] QA Feature Flag Level 1 & Endpoint `GET /api/v1/config`
 
 | Field | Nilai |
 | :--- | :--- |
-| **Task ID** | `QA-001` (`001-qa-be-feature-flags`) |
+| **Task ID** | `TEST-001` *(alias historis: `QA-001` · `001-qa-be-feature-flags`)* |
 | **Domain** | `Testing` (QA Backend) |
 | **Status** | **Done** *(Verdict: `PASS WITH NOTES`)* |
 | **Owner Bot** | `Testing` *(Handoff laporan hasil ke `Docs`; tindak lanjut temuan ke `Backend`)* |
